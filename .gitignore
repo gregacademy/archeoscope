@@ -1,0 +1,8 @@
+# Local run artifacts — clones + analyses of external repos
+.pi/ddd-runs/
+
+# Personal pi config
+.pi/pi-schematic/
+
+# Mermaid verification scratch (regenerated each run)
+tools/mmd-verify/work*

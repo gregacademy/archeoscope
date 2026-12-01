@@ -1,0 +1,116 @@
+# Transition Planning — From As-Is to Target State
+
+> Scope: this document is **only** about improving a system after you understand its current state. It is deliberately separate from `reverse-engineering-guideline.md`, because discovery (as-is) and change (target) are different activities — mixing them corrupts both.
+
+---
+
+## 1. When to use this
+
+Load this document **only after** reverse-engineering has produced:
+
+- the as-is **context map**;
+- the **subdomain map**;
+- the **context ↔ subdomain matrix**;
+- the **investment classification** (core / supporting / generic).
+
+If your goal is understanding the current state — not changing it — do not load this document. See `ddd-index.md` for the goal-to-document routing.
+
+## 2. Inputs (from reverse-engineering-guideline.md)
+
+> *What this section is for:* the preconditions — do not start until these evidence-backed artifacts exist.
+
+The artifacts above are the raw material. This document assumes they exist and are evidence-backed. If they do not, return to the reverse-engineering guideline first.
+
+## 3. Core idea
+
+> *What this section is for:* the one mental model that keeps target separate from as-is.
+
+The **target state** is a hypothesis about where the system should go — not a description of what exists. It is kept strictly separate from the as-is map. The **gap** between the two maps is the actual work.
+
+Rationale: if you merge target into as-is, you rationalize what you already have ("our services are our contexts") and lose the independent reference frame that discovery was built on.
+
+## 4. The three treatments
+
+> *What this section is for:* the decision vocabulary that maps every gap to one action.
+
+For each gap between as-is and target, choose exactly one:
+
+| Treatment | Meaning | When |
+|---|---|---|
+| **Preserve** | Keep the current shape; formalize it | The boundary is already right — document it, name it, protect its language |
+| **Protect** | Keep the shape; add a missing guard | The boundary is right but vulnerable — e.g., it talks to a legacy system with no Anticorruption Layer |
+| **Change** | Redraw the boundary | The boundary is wrong — this is where extraction happens |
+
+This trio is what keeps the transition **incremental instead of binary**. You are not flipping from monolith to microservices; you are walking each boundary and deciding preserve / protect / change case by case.
+
+### 4.5 Deriving the target map
+
+> *What this section is for:* where target boundaries come from — the method this document's later steps assume.
+
+Propose target boundaries where the reverse-engineering evidence coheres:
+
+- **Matrix**: split where the context ↔ subdomain matrix shows low cross-boundary coupling and high internal cohesion (guideline §6).
+- **Language/rules**: where the glossary shows coherent terms and rules (guideline §4.3).
+- **Ownership & change sets**: where teams and change history already cluster (guideline §4.2).
+
+Evaluate each candidate seam (the diagram's "sparse dependency cut"): count the dependencies crossing the proposed boundary — fewer is better; prefer cuts where crossing data is already contract/event-mediated. Before committing, validate the candidate target boundary with a rule-change trace (guideline §7).
+
+## 5. The transition sequence
+
+> *What this section is for:* the safe order of extraction, shown as an interaction.
+
+```mermaid
+sequenceDiagram
+    participant L as Legacy Monolith
+    participant A as Anticorruption Layer
+    participant N as New Context
+    participant T as Target Model
+
+    Note over L,N: Step 1 - carve the seam at a sparse dependency cut
+    N->>A: call legacy behavior
+    A->>L: translate to legacy protocol
+    L-->>A: legacy response
+    A-->>N: protected, local-form data
+
+    Note over N,T: Step 2 - migrate one bounded slice at a time
+    N->>T: own model, evolves freely
+    T->>A: subscribe to legacy events
+    A->>N: notify relevant changes
+
+    Note over A,T: the system stays green during extraction
+```
+
+## 6. Operational rules
+
+> *What this section is for:* the three rules that make the sequence safe; all other decisions follow from them.
+
+1. **ACL first, extraction second.** Before pulling a new context out of a monolith, put an Anticorruption Layer at the seam. The new context evolves against a *translation*, not against the legacy model — so legacy rules cannot drag the new model around.
+2. **One bounded slice at a time.** Each slice is extracted, tested, and released while the rest keeps working. No big-bang cut.
+3. **Reshape teams last.** Change team structure deliberately (Inverse Conway) only once the contexts are visible and validated.
+
+## 7. Heuristics and pitfalls
+
+> *What this section is for:* a checkable list of transition-specific failure modes.
+
+| Trap | Why it hurts | Fix |
+|---|---|---|
+| Rewriting to "fix" architecture | High risk, loses business knowledge | Incremental extraction through seams |
+| Redrawing boundaries because messages flow | Confuses required coordination with accidental coupling | Reuse the rule-change trace; only redraw when coupling is accidental |
+| Treating the target as a final blueprint | It is a hypothesis; validation refines it | Refine after each extracted slice |
+| Forcing a context-map pattern on an integration | False confidence | Describe factually, mark uncertain |
+| Planning extraction before the ACL exists | New context inherits legacy constraints | Build the ACL first (rule 1) |
+
+## 8. Exit criteria
+
+> *What this section is for:* the definition of done — how you know the plan is ready to execute.
+
+- Every as-is ↔ target gap has a recorded treatment (preserve / protect / change).
+- Each "change" gap has a seam identified and an ACL planned first.
+- The target context map is consistent with the investment classification (§2).
+- The transition plan is sequenced: one slice at a time, system green after each step.
+
+## 9. References
+
+- `reverse-engineering-guideline.md` — how to produce the as-is inputs.
+- `strategic-ddd-outline.md` — pattern definitions (Section 3.3) and subdomain classification (Section 3.2).
+- `ddd-index.md` — entry-point ledger for routing by goal.

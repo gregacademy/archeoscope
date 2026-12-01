@@ -1,0 +1,312 @@
+# Reverse-Engineering Guideline — Map the Current System
+
+> Use the existing codebase, available records, and targeted follow-up to discover the system’s domain and model boundaries.
+> Companion docs: `strategic-ddd-outline.md` (definitions); `transition-planning.md` (improvement — out of scope here).
+
+---
+
+## 1. Purpose
+
+Goal — a single, evidence-based **as-is** picture of the system:
+
+1. Produce an accurate **as-is** map: subdomains, real bounded contexts, and their integrations.
+2. Validate proposed boundaries with evidence (rule-change traces).
+3. Produce the artifacts that let a later decision determine whether and how to improve.
+
+This guide stops at discovery. Improvement planning is separate. Start with evidence that already exists; ask people to fill specific gaps when needed.
+
+## 2. Core principles
+
+> *What this section is for:* the five non-negotiable rules that govern the whole method — read once, then apply.
+
+- **Map two things separately, then cross-link them:** business (problem space) → subdomain map; software (solution space) → bounded-context map.
+- **Start from available evidence.** Use code as the primary source for implemented behavior. Add documents, tickets, or other sources as available. A workshop is not a prerequisite.
+- **Keep observations separate from inferences.** Code can show what it implements, not why the business needs it or how people work outside it. Check candidate boundaries against rules, language, and ownership evidence.
+- **Evidence over labels.** Never force a mapping pattern; mark tangled or uncertain regions.
+- **As-is only.** This guide stops at discovery. Do not mix in target-state planning; that is `transition-planning.md`'s job.
+
+## 3. The engagement at a glance
+
+> *What this section is for:* how to turn evidence from an existing system into an as-is domain model, without waiting for a workshop.
+
+```mermaid
+sequenceDiagram
+    participant An as Analyst
+    participant C as Existing codebase
+    participant D as Existing documentation
+    participant T as Tickets and incidents
+    participant O as Operator (business insight)
+    participant B as Evidence board and maps
+
+    An->>An: Select a workflow and a normal or exceptional case
+    loop Select the next useful source for this case
+        alt Existing codebase - primary evidence for implemented behavior
+            An->>C: Trace behavior through entry points, rules and state changes
+            C-->>An: Implemented actions, outcomes, terms and dependencies
+        else Existing documentation
+            An->>D: Read workflows, glossaries and runbooks
+            D-->>An: Documented rules, terms and manual handoffs
+        else Tickets and incidents
+            An->>T: Read defects, requests and incident records
+            T-->>An: Reported behavior, exceptions and requested changes
+        end
+        An->>B: Record events, actions, rules and unknowns with source links
+    end
+    An->>B: Draft the glossary, subdomain map and as-is context map
+    opt A material gap remains and the operator is available
+        An->>O: facilitate EventStorming (model = master)
+        O-->>An: business insight - events, exceptions, rationale
+        An->>B: record timeline and hotspots
+    end
+    An->>B: Cross-link the maps and test boundaries with a rule-change trace
+```
+
+The sources are interchangeable entry points, not phases. A ticket or document can point to the first case; trace it in code where possible. Add other sources when they help answer a question. If a source is unavailable, record what you cannot verify.
+
+---
+
+## 4. Discovery phases
+
+> *What this section is for:* what to extract from each source and how to turn it into candidate models.
+
+### 4.1 Collect evidence around a case
+
+Pick a concrete case from a code path, test, document, or ticket. Add an exception when it helps expose a rule or handoff. Use one evidence board (a timeline or table) so each source contributes to the same case.
+
+| Source | What to extract | What to check |
+|---|---|---|
+| **Existing codebase** | Entry points, actions, rules, state changes, emitted events, and dependencies | Which paths are reachable? Static code alone does not prove a path runs in production. |
+| **Existing documentation** | Workflow steps, vocabulary, policies, and manual handoffs | Is the document current? Does it describe actual practice or intended behavior? |
+| **Tickets and incidents** | Business requests, exceptions, reported failures, and past decisions | Does the ticket describe observed behavior or a requested change? Did the change ship? |
+
+For each item, record the **actor, action, rule, outcome or handoff**, and link to its evidence (for example, a file and symbol at a revision, document section, or ticket ID). Mark what is implemented, documented or reported, and what you inferred. A business event such as *Order accepted* can be inferred from a state change even if the code emits no event. Keep those two claims separate.
+
+Group related **business responsibilities**, not packages, into a draft subdomain map. If the record leaves an important rule, term, or manual step unclear, take that question to the operator — the person who knows the business process. If a conversation does not resolve it, run a focused EventStorming session with the operator at the center: the model acts as EventStorming master (facilitating the timeline, asking targeted questions, capturing events and hotspots) and the operator supplies the business insight (events, exceptions, handoffs, rationale). Record what the operator reports separately from implemented behavior; leave unresolved items marked as such.
+
+### 4.2 Code tracing — the structural map
+
+Follow the case from an API, screen, consumer, or job through the code that makes decisions and writes state. Use tests, schema constraints, and transaction boundaries to check which rules are enforced together.
+
+```mermaid
+sequenceDiagram
+    participant An as Analyst
+    participant G as Repos and packages
+    participant D as Database schemas
+    participant P as Deploy and runtime
+    participant O as Owners (teams)
+
+    An->>G: read modules, namespaces, import graph
+    An->>D: list writers per table, transaction scope
+    An->>P: deployment units, queues, jobs
+    An->>O: who owns each slice?
+    G-->>An: package layout
+    D-->>An: shared tables, write coupling
+    P-->>An: runtime dependencies
+    An->>An: separate layout from runtime coupling
+    An->>An: mark high-coupling clusters and seams
+```
+
+Separate package layout from runtime coupling. For example, two services that write the same rows can depend on each other even if their packages never import each other.
+
+If several objects must preserve a business rule in one consistent update, look for the entry point that controls that update. For example, if lines can change only through an order and each change must keep its total valid, the order is a candidate **aggregate root**. A transaction, table, or object graph alone is not an aggregate. Record aggregate candidates as tactical details inside a context, not as context boundaries.
+
+### 4.3 Language analysis at the seams
+
+```mermaid
+sequenceDiagram
+    participant An as Analyst
+    participant S as Sources (tickets, screens, tests, APIs)
+    participant Gl as Glossary
+
+    An->>S: collect terms for business concepts, actions and outcomes
+    An->>Gl: record meanings, rules and source links
+    An->>An: compare identity, lifecycle and rules across workflows
+    alt Same term has different meanings or rules
+        An->>An: test for a bounded context boundary
+    else Same meaning or apparent synonyms
+        An->>An: test whether the uses share a model
+    end
+```
+
+This is a **candidate Ubiquitous Language**. Retain terms with evidence of shared use; mark code-only names and conflicting meanings until you can check them. Look for a coherent language and rules on each side of a candidate boundary, not just a change of names.
+
+---
+
+## 5. As-is context map and pattern recognition
+
+> *What this section is for:* how to draw the current-state map of contexts and integrations, and name the patterns you find.
+
+Propose boundaries where **language and rules cohere**; validate each against ownership, change coupling, deployment, and transaction scope. For every integration, record the contract owner, upstream/downstream direction, mechanism, and whether it is a dependency or plain data flow. Then recognize patterns:
+
+```mermaid
+sequenceDiagram
+    participant An as Analyst
+    participant I as Integration under review
+    participant M as Context Map
+
+    Note over An,I: for each relationship between contexts
+    An->>I: does a translation layer protect local rules?
+    alt yes - translation layer
+        An->>M: Anticorruption Layer
+    else no - no translation layer
+        An->>I: jointly governed shared code with compatibility tests?
+        alt yes
+            An->>M: Shared Kernel
+        else no
+            An->>I: stable public contract served to many consumers?
+            alt yes
+                An->>M: Open Host Service
+            else no
+                An->>I: standard interchange format decouples?
+                alt yes
+                    An->>M: Published Language
+                else no
+                    An->>I: downstream copies upstream model verbatim?
+                    alt yes
+                        An->>M: Conformist
+                    else no
+                        An->>I: independent evolution, accept duplication?
+                        alt yes
+                            An->>M: Separate Ways
+                        else
+                            An->>M: describe factually, mark uncertain/tangled
+                        end
+                    end
+                end
+            end
+        end
+    end
+```
+
+Compressed checklist:
+
+| Evidence in the code | Pattern |
+|---|---|
+| Translation layer protecting local rules | Anticorruption Layer |
+| Jointly governed shared code + compatibility tests | Shared Kernel |
+| Stable public contract, many consumers | Open Host Service |
+| Standard interchange format between contexts | Published Language |
+| Team copies upstream model verbatim | Conformist |
+| No integration, deliberate duplication | Separate Ways |
+| Tangled dependencies, no coherent language | Big Ball of Mud — region to contain, not a pattern |
+
+A common utility library or an ungoverned shared schema is **not** a Shared Kernel. Do not force labels: if no pattern matches, describe the relationship factually and mark it uncertain.
+
+---
+
+## 6. Cross-link and classify
+
+> *What this section is for:* link business responsibilities to the parts of the system that support them, and record known subdomain classifications.
+
+Build the **context ↔ subdomain matrix**: which context implements which subdomain.
+
+- **Overlaps** — two contexts implementing one subdomain: possible duplication or a boundary error.
+- **Gaps** — subdomains without software support: manual work or missing features.
+- **Manual work** — bridging contexts; a candidate for later transition planning (see `transition-planning.md`).
+
+Record each subdomain’s current **core / supporting / generic** classification when business evidence supports it (see the outline, Section 3.2). A large or complex code area is not necessarily core. If the business strategy is unclear, leave the classification open.
+
+---
+
+## 7. Validation — trace a rule change
+
+Purpose: test each proposed boundary by tracing one concrete rule change end-to-end. For each trace, state the current and desired behavior, name who decides the rule and who implements it, and record what changes versus what stays stable. Mark observed evidence separately from predictions — a clean trace **supports** a boundary; it does not prove it.
+
+### 7.1 Happy path — one boundary crossing
+
+```mermaid
+sequenceDiagram
+    participant SW as Stakeholder
+    participant OA as Context A owner (Sales)
+    participant OB as Context B owner (Fulfillment)
+    participant CT as Contract owner
+    participant EV as Event transport
+
+    SW->>OA: workshop: proposed rule "Order closes at dispatch"
+    OA-->>SW: in our model Order closes at acceptance
+    SW->>OB: does the rule already hold in your model?
+    OB-->>SW: yes - we already close at dispatch
+    OB->>CT: we own the dispatch rule, documented interchange format
+    CT->>EV: dispatch outcomes published under our contract
+    EV->>OA: inbound delivery events arrive
+    OA->>OA: translate inbound terms in an Anticorruption Layer
+    OA-->>SW: change affects only how Sales learns about dispatch
+    SW->>SW: decision: extend sales model, fulfillment unchanged
+```
+
+Read: the rule crossed exactly one boundary; Fulfillment stayed stable; the only change lands in Sales. This **supports** the proposed Sales ↔ Fulfillment boundary. It does not prove the whole map — run several traces.
+
+### 7.2 Failure case — hidden dependency
+
+```mermaid
+sequenceDiagram
+    participant Ar as Analyst
+    participant S1 as Service A
+    participant S2 as Service B
+    participant DB as Shared table
+
+    Note over Ar,DB: failure case: unexpected dependency
+    Ar->>S1: trace rule change R through service A
+    Ar->>S2: trace same change R through service B
+    S1->>DB: writes the rows R depends on
+    S2->>DB: also writes the rows R depends on
+    Ar->>Ar: first unexpected dependency surfaced
+    Ar->>Ar: does it recur across other traces?
+    alt recurs in several traces - structural coupling
+        Ar->>Ar: distinguish required business coordination from accidental technical coupling
+        Ar->>Ar: redraw the boundary only if the coupling is accidental
+    else isolated occurrence
+        Ar->>Ar: document as an accepted integration point
+    end
+```
+
+Read: a shared table made both services appear bound to the rule. If the coupling is accidental technical coupling, consider carving a seam (see `transition-planning.md`). If it is required business coordination, keep the boundary and make the integration explicit — do not redraw the map just because messages flow.
+
+### 7.3 Results checklist
+
+- What changed: local rules and tests, contracts and their owners, transaction boundaries, release coordination.
+- What stayed stable: recorded as evidence, separate from prediction.
+- Which map did the trace stress: the context map (missing/misdirected dependencies), the subdomain map (missing/misplaced responsibility — check with business experts), or the context ↔ subdomain matrix.
+
+---
+
+## 8. Heuristics and pitfalls
+
+> *What this section is for:* a checkable list of known misapplications — consult it at every review gate.
+
+| Trap | Why it hurts | Fix |
+|---|---|---|
+| Waiting for a workshop | Delays collection of evidence that already exists | Start with a case from code, docs, or tickets and use expert input for gaps |
+| Treating services as contexts | A service is not proof of a model | Verify with language and rules |
+| Treating teams as contexts | Teams may own several contexts | Verify with model coherence |
+| Shared tables between services | Hidden coupling | Mark in the map; flag for transition (see `transition-planning.md`) |
+| Labeling a utility/shared schema "Shared Kernel" | No joint change control | Reclassify as infrastructure |
+| Rewriting to fix architecture | High risk, loses business knowledge | Record the seam for later transition planning (see `transition-planning.md`) |
+| Forcing a pattern label on an integration | False confidence in the map | Describe factually, mark uncertain |
+
+---
+
+## 9. Artifacts produced
+
+> *What this section is for:* what the method produces, and which artifacts feed later stages (including `transition-planning.md`).
+
+- **Evidence board** with cases, sources, and open questions
+- Draft **subdomain map** (business responsibilities, as-is)
+- **Structural map** (modules, coupling, ownership, transactions)
+- **Candidate Ubiquitous Language glossary** with terms and meanings by context
+- **As-is context map** with relationships and confidence levels
+- **Context ↔ subdomain matrix** (overlaps, gaps, manual work)
+- **Subdomain classification** where strategy is known; **aggregate candidates** where code and rules support them
+
+---
+
+## 10. References
+
+- `strategic-ddd-outline.md` in this folder.
+- `transition-planning.md` in this folder (improvement planning).
+- `ddd-index.md` in this folder (entry-point ledger).
+- Eric Evans, *Domain-Driven Design* (2003), Part IV, ch. 14 (Model Integrity / Context Mapping).
+- Vaughn Vernon, *Implementing Domain-Driven Design* (2013), ch. 2–4.
+- Alberto Brandolini, Big Picture EventStorming (eventstorming.com).
+- Hofer & Schwentner, *Domain Storytelling* (Vernon Signature Series).
+- Martin Fowler, *Bounded Context* (martinfowler.com).
