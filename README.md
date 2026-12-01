@@ -1,6 +1,8 @@
-# Strategic DDD Workspace
+# Archeoscope
 
-This repository holds a short method kit for strategic Domain-Driven Design (DDD). Use it when you must understand an existing codebase: its subdomains, its bounded contexts, and the context map between them.
+> Unearth the domains buried in your code.
+
+Archeoscope is a method kit for strategic Domain-Driven Design (DDD) on existing systems. Use it when you must understand an existing codebase: its subdomains, its bounded contexts, and the context map between them.
 
 The kit starts from a fresh context. It needs no notebooks and no earlier notes. The documents in this repository are the knowledge base.
 
