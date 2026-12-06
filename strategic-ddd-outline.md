@@ -66,6 +66,8 @@ Why total unification fails: Evans states that a single unified model of a large
 > - A **bounded context** is a *software model boundary* in the solution space — where a single model applies.
 > - One bounded context per subdomain is a **heuristic, not a rule**. Neither a service nor a team proves a context exists.
 
+The pairing can also go the other way. One context may implement several subdomains. One subdomain may be split across several contexts. What holds a context together is its model and its language, not its scope in the business.
+
 ### 2.4 The model boundary is epistemic, not technological
 
 A bounded context is not defined by a deployment unit, a repository, or a team — those often *align* with contexts, but they do not define them. A context is defined by **where a model and its language are coherent and self-consistent**. Find the language, find the boundaries.
@@ -81,7 +83,8 @@ A bounded context is not defined by a deployment unit, a repository, or a team �
 In practice, bounded contexts become the macro-structure of the system and the organization:
 
 - Each context owns a self-consistent model.
-- Each context has an explicit **Ubiquitous Language**.
+- Each context has an explicit **Ubiquitous Language** and takes its name from that language.
+- One team owns each context and has full authority to change its model without negotiation. Shared ownership across teams weakens the boundary.
 - Contexts are integrated through explicit, documented relationships (Section 3.3), never through silent sharing.
 
 ### 3.2 Subdomains as an investment strategy

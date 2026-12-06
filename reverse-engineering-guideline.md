@@ -136,7 +136,7 @@ This is a **candidate Ubiquitous Language**. Retain terms with evidence of share
 
 > *What this section is for:* how to draw the current-state map of contexts and integrations, and name the patterns you find.
 
-Propose boundaries where **language and rules cohere**; validate each against ownership, change coupling, deployment, and transaction scope. For every integration, record the contract owner, upstream/downstream direction, mechanism, and whether it is a dependency or plain data flow. Then recognize patterns:
+Propose boundaries where **language and rules cohere**; validate each against ownership, change coupling, and deployment. Transaction scope is not a boundary test: several contexts can change data in one transaction, and one context can span several transactions. Read it only as evidence of write coupling. For every integration, record the contract owner, upstream/downstream direction, mechanism, and whether it is a dependency or plain data flow. Then recognize patterns:
 
 ```mermaid
 sequenceDiagram
