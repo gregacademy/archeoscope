@@ -181,7 +181,7 @@ sequenceDiagram
 | Translation | ACLs, mapping code, duplicated schema, contracts | What crosses the boundary and how |
 | Change trace | One rule change across commits, tests, and releases | Whether the change stayed inside |
 
-The change trace is the same check as Section 7. Use it as the last confirmation, not the first.
+The change trace (Section 7) is the dynamic check: it walks one rule change through the system. Run it after the static tests and record the result as supporting evidence, not proof.
 
 ### 5.2 Draw the map and recognize patterns
 
