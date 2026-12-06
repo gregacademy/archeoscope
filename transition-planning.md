@@ -43,7 +43,7 @@ For each gap between as-is and target, choose exactly one:
 
 This trio is what keeps the transition **incremental instead of binary**. You are not flipping from monolith to microservices; you are walking each boundary and deciding preserve / protect / change case by case.
 
-### 4.5 Deriving the target map
+### 4.1 Deriving the target map
 
 > *What this section is for:* where target boundaries come from — the method this document's later steps assume.
 
@@ -53,7 +53,7 @@ Propose target boundaries where the reverse-engineering evidence coheres:
 - **Language/rules**: where the glossary shows coherent terms and rules (guideline §4.3).
 - **Ownership & change sets**: where teams and change history already cluster (guideline §4.2).
 
-Evaluate each candidate seam (the diagram's "sparse dependency cut"): count the dependencies crossing the proposed boundary — fewer is better; prefer cuts where crossing data is already contract/event-mediated. Before committing, validate the candidate target boundary with a rule-change trace (guideline §7).
+Evaluate each candidate seam (the "sparse dependency cut" in the diagram in Section 5): count the dependencies crossing the proposed boundary — fewer is better; prefer cuts where crossing data is already contract/event-mediated. Before committing, validate the candidate target boundary with a rule-change trace (guideline §7).
 
 ## 5. The transition sequence
 

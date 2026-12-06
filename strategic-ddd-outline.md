@@ -132,7 +132,7 @@ Evans' distillation principle: "Make the core small. Apply top talent to the cor
 
 The **Context Map** is the diagram of all bounded contexts and their relationships. It is living documentation of the integration architecture.
 
-The context-mapping patterns (Evans; the commonly cited eight plus Partnership):
+The context-mapping patterns (the eight Evans patterns, plus Big Ball of Mud as a problem state):
 
 | Pattern | Meaning | Typical use |
 |---|---|---|
