@@ -72,6 +72,29 @@ The pairing can also go the other way. One context may implement several subdoma
 
 A bounded context is not defined by a deployment unit, a repository, or a team — those often *align* with contexts, but they do not define them. A context is defined by **where a model and its language are coherent and self-consistent**. Find the language, find the boundaries.
 
+### 2.5 What makes a boundary whole
+
+Language coherence marks a seam. It does not say how wide the context is. Three properties complete the definition:
+
+**Identity.** One model, one language. Each business term has one meaning and each invariant reads as one policy. A term with two meanings is a seam, not a defect to be argued away.
+
+**Purpose.** One outcome. A context exists to produce one result for the business. Two outcomes joined by "and" describe two contexts that share a name.
+
+**Autonomy.** One owner with decision rights. The owner can change the model without negotiation. Shared ownership removes the benefit of the boundary. No owner means the region is unowned, not a context.
+
+These properties set the extent. **Size follows from them; it is not a design input.** A context that satisfies all three is as large as it needs to be.
+
+Two consequences:
+
+- **Too large** — identity or purpose breaks first: competing definitions, a glossary that no single person uses in full, changes that force unrelated changes.
+- **Too small** — autonomy or identity breaks first: no invariants of its own, a language that is a subset of a neighbour's, a context that exists to serve one screen or one job.
+
+**A boundary is real when crossing it costs translation.** If nothing must be mapped, the two sides share a model. This is why context mapping tests a boundary rather than documenting it afterwards.
+
+Size is not measured by code volume, entity count, service count, screen count, or headcount. A context is not a module, a service, a deployment unit, or a team (Section 2.4).
+
+The operating procedure that applies these properties to evidence is in `reverse-engineering-guideline.md`, Section 5.1.
+
 ---
 
 ## 3. The operational dimension — how strategic DDD guides action

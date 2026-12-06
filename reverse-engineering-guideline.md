@@ -136,7 +136,56 @@ This is a **candidate Ubiquitous Language**. Retain terms with evidence of share
 
 > *What this section is for:* how to draw the current-state map of contexts and integrations, and name the patterns you find.
 
-Propose boundaries where **language and rules cohere**; validate each against ownership, change coupling, and deployment. Transaction scope is not a boundary test: several contexts can change data in one transaction, and one context can span several transactions. Read it only as evidence of write coupling. For every integration, record the contract owner, upstream/downstream direction, mechanism, and whether it is a dependency or plain data flow. Then recognize patterns:
+### 5.1 Test a candidate boundary
+
+> *What this section is for:* how to confirm, split, or merge a candidate boundary, using the properties in `strategic-ddd-outline.md` Section 2.5.
+
+Run the tests in order. Stop at the first failure and record it. A candidate that fails does not disappear: it stays on the map as a hypothesis with the failing test named.
+
+```mermaid
+sequenceDiagram
+    participant An as Analyst
+    participant E as Evidence (code, tickets, documents)
+    participant C as Candidate boundary
+    participant M as Context map
+
+    An->>C: list terms and invariants
+    An->>E: attach a source to each term and rule
+    alt a term or rule has two meanings
+        An->>M: split at that seam
+    else one language and one rule set
+        An->>C: state the purpose as one outcome
+        alt two outcomes joined by AND
+            An->>M: split by outcome
+        else one outcome
+            An->>E: find who approves rule changes
+            alt two owners or no owner
+                An->>M: record a shared or unowned region
+            else one owner
+                An->>C: check what must be translated at the edges
+                alt nothing needs translation
+                    An->>M: merge with the neighbour
+                else translation is required
+                    An->>M: record the boundary and its relationships
+                end
+            end
+        end
+    end
+```
+
+| Test | Evidence to collect | Record on the map |
+|---|---|---|
+| Identity | Glossary terms with a source; conflicting definitions | Which terms split, and where |
+| Purpose | A one-sentence purpose from tickets or documents | The outcome statement |
+| Autonomy | Approvers, code owners, release coordination | The owner of each boundary |
+| Translation | ACLs, mapping code, duplicated schema, contracts | What crosses the boundary and how |
+| Change trace | One rule change across commits, tests, and releases | Whether the change stayed inside |
+
+The change trace is the same check as Section 7. Use it as the last confirmation, not the first.
+
+### 5.2 Draw the map and recognize patterns
+
+Propose boundaries where **language and rules cohere**, and confirm each with the tests in Section 5.1. Transaction scope is not a boundary test: several contexts can change data in one transaction, and one context can span several transactions. Read it only as evidence of write coupling. For every integration, record the contract owner, upstream/downstream direction, mechanism, and whether it is a dependency or plain data flow. Then recognize patterns:
 
 ```mermaid
 sequenceDiagram
