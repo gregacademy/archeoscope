@@ -17,11 +17,11 @@ This guide stops at discovery. Improvement planning is separate. Start with evid
 
 ## 2. Core principles
 
-> *What this section is for:* the five non-negotiable rules that govern the whole method — read once, then apply.
+> *What this section is for:* the non-negotiable rules that govern the whole method — read once, then apply.
 
-- **Map two things separately, then cross-link them:** business (problem space) → subdomain map; software (solution space) → bounded-context map.
+- **Map problem space and solution space separately, then cross-link them:** business → subdomain map; software → bounded-context map.
 - **Start from available evidence.** Use code as the primary source for implemented behavior. Add documents, tickets, or other sources as available. A workshop is not a prerequisite.
-- **Keep observations separate from inferences.** Code can show what it implements, not why the business needs it or how people work outside it. Check candidate boundaries against rules, language, and ownership evidence.
+- **Keep observations separate from inferences.** Code can show what it implements, not why the business needs it or how people work outside it. Check candidate boundaries against language and rules first, then against ownership evidence.
 - **Evidence over labels.** Never force a mapping pattern; mark tangled or uncertain regions.
 - **As-is only.** This guide stops at discovery. Do not mix in target-state planning; that is `transition-planning.md`'s job.
 
@@ -79,7 +79,7 @@ Pick a concrete case from a code path, test, document, or ticket. Add an excepti
 | **Existing documentation** | Workflow steps, vocabulary, policies, and manual handoffs | Is the document current? Does it describe actual practice or intended behavior? |
 | **Tickets and incidents** | Business requests, exceptions, reported failures, and past decisions | Does the ticket describe observed behavior or a requested change? Did the change ship? |
 
-For each item, record the **actor, action, rule, outcome or handoff**, and link to its evidence (for example, a file and symbol at a revision, document section, or ticket ID). Mark what is implemented, documented or reported, and what you inferred. A business event such as *Order accepted* can be inferred from a state change even if the code emits no event. Keep those two claims separate.
+For each item, record the **actor, action, rule, outcome or handoff**, and link to its evidence (for example, a file and symbol at a revision, document section, or ticket ID). Mark what is implemented, documented or reported, and what you inferred. A business event such as *Order accepted* can be inferred from a state change even if the code emits no event. Keep observed and inferred claims separate.
 
 Group related **business responsibilities**, not packages, into a draft subdomain map. If the record leaves an important rule, term, or manual step unclear, take that question to the operator — the person who knows the business process. If a conversation does not resolve it, run a focused EventStorming session with the operator at the center: the model acts as EventStorming master (facilitating the timeline, asking targeted questions, capturing events and hotspots) and the operator supplies the business insight (events, exceptions, handoffs, rationale). Record what the operator reports separately from implemented behavior; leave unresolved items marked as such.
 

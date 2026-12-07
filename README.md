@@ -2,16 +2,16 @@
 
 > Unearth the domains buried in your code.
 
-Archeoscope is a method kit for strategic Domain-Driven Design (DDD) on existing systems. Use it when you must understand an existing codebase: its subdomains, its bounded contexts, and the context map between them.
+Archeoscope is a method kit for strategic Domain-Driven Design (DDD) on existing systems. Use it when you must understand an existing codebase: its subdomains, its bounded contexts, the Ubiquitous Language inside each boundary, and the context map between them.
 
 The kit starts from a fresh context. It needs no notebooks and no earlier notes. The documents in this repository are the knowledge base.
 
 ## Contents
 
-The kit has three method documents and one agent skill. They run the same analysis each time, in three steps.
+The kit is a set of method documents and an agent skill. They run the same analysis each time, in the steps below.
 
 1. **Concepts** — `strategic-ddd-outline.md`: what strategic DDD is (epistemic and operational views) and the pattern glossary, including §3.3 context mapping.
-2. **Current state** — `reverse-engineering-guideline.md`: how to map an existing codebase. Start from the code. Produce current-state subdomains, bounded contexts, and a context map. Use EventStorming only to fill gaps; the operator supplies the business knowledge.
+2. **Current state** — `reverse-engineering-guideline.md`: how to map an existing codebase. Start from the code. Produce current-state subdomains, bounded contexts, and a context map. Test each boundary on the language and rules that hold inside it. Use EventStorming only to fill gaps; the operator supplies the business knowledge.
 3. **Transition** — `transition-planning.md`: how to turn current-state findings into a preserve, protect, change plan and an extraction sequence.
 
 The ledger, `ddd-index.md`, is the sole entry point. It lists the goals and exactly which documents to load for each.

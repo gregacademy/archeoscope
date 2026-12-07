@@ -36,7 +36,7 @@ The goals build on each other:
 |---|---|---|
 | Understand strategic DDD concepts | — | `strategic-ddd-outline.md` |
 | Reverse-engineer the current state of an existing codebase | Outline definitions | `reverse-engineering-guideline.md` (+ outline §2.5 boundary properties, §3.2 subdomain types, §3.3 patterns) |
-| Plan a transition / improvement after discovery | Discovery artifacts (context map, subdomain map, matrix, classification) | `transition-planning.md` (+ outline §3.3 for patterns) |
+| Plan a transition / improvement after discovery | Discovery artifacts (context map, UL glossary, subdomain map, matrix, classification) | `transition-planning.md` (+ outline §2.5 boundary properties, §3.3 for patterns) |
 
 ## Notes
 

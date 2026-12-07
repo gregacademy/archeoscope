@@ -4,7 +4,7 @@
 
 ## Purpose
 
-This document defines the concepts behind strategic Domain-Driven Design — its two complementary dimensions (how it relates to *knowledge* and how it guides *action*) and the load-bearing core every other DDD practice depends on. For goal-based routing across the workspace's documents, use the ledger (`ddd-index.md`), which is the entry point.
+This document defines the concepts behind strategic Domain-Driven Design — its complementary dimensions (how it relates to *knowledge* and how it guides *action*) and the load-bearing core every other DDD practice depends on. For goal-based routing across the workspace's documents, use the ledger (`ddd-index.md`), which is the entry point.
 
 Related documents:
 
@@ -18,7 +18,7 @@ These documents are self-contained; no notebook or prior memory is assumed when 
 
 ## 1. What strategic DDD is
 
-Domain-Driven Design (DDD) is an approach to software development in which the **domain model** — a deliberately simplified representation of the business — is the organizing principle of the code. DDD splits into two levels:
+Domain-Driven Design (DDD) is an approach to software development in which the **domain model** — a deliberately simplified representation of the business — is the organizing principle of the code. DDD splits into a strategic and a tactical level:
 
 | Level | Scope | Tools |
 |---|---|---|
@@ -74,7 +74,7 @@ A bounded context is not defined by a deployment unit, a repository, or a team �
 
 ### 2.5 What makes a boundary whole
 
-Language coherence marks a seam. It does not say how wide the context is. Three properties complete the definition:
+Language coherence marks a seam. It does not say how wide the context is. Identity, purpose and autonomy complete the definition:
 
 **Identity.** One model, one language. Each business term has one meaning and each invariant reads as one policy. A term with two meanings is a seam, not a defect to be argued away.
 
@@ -87,7 +87,7 @@ Identity sets the extent. **The language and its rules steer the size of the con
 - **Purpose is a drift check.** Two outcomes on one language predict that the language will diverge. Record it as a risk; split only when the rules already differ.
 - **Autonomy is a governance check.** An unowned region has no one to keep the boundary current. Two owners cannot change the model without negotiation. Record that as an organizational finding, not as a different as-is boundary.
 
-Two consequences:
+Consequences:
 
 - **Too large** — identity breaks first: competing definitions, a glossary that no single person uses in full, changes that force unrelated changes. A purpose failure usually appears earlier.
 - **Too small** — identity breaks first: no invariants of its own, a language that is a subset of a neighbour's, rules that only pass through to a neighbour.
@@ -133,17 +133,17 @@ Evans' distillation principle, in paraphrase: keep the core small, apply top tal
 
 ### 3.3 Context Mapping — governing integration
 
-The **Context Map** is the diagram of all bounded contexts and their relationships. It is living documentation of the integration architecture.
+The **Context Map** is the diagram of all bounded contexts and their relationships. It is living documentation of where the language changes and who translates across each change.
 
 The context-mapping patterns (Evans' set, plus Big Ball of Mud as a problem state):
 
 | Pattern | Meaning | Typical use |
 |---|---|---|
-| **Anticorruption Layer (ACL)** | A translation facade that protects a downstream model from an upstream model you do not control, or one that does not fit your model | Integrating legacy or third-party systems |
+| **Anticorruption Layer (ACL)** | A translation facade that protects a downstream model and its language from an upstream model you do not control, or one that does not fit your model | Integrating legacy or third-party systems |
 | **Shared Kernel** | A small, jointly-owned slice of model/code shared between contexts, under joint change control | Two contexts with a genuinely shared, stable concept |
 | **Customer/Supplier** | Downstream needs shape upstream planning; the contract is negotiated, and verification is joint | Internal supplier–consumer relationships |
 | **Conformist** | Downstream adopts the upstream model and language as-is, no translation | A dominant external system worth conforming to |
-| **Published Language** | A documented interchange format decoupling contexts | Industry standards (e.g., ISO 20022), OpenAPI contracts |
+| **Published Language** | A documented, shared interchange language that lets each context translate at its edge | Industry standards (e.g., ISO 20022), OpenAPI contracts |
 | **Open Host Service (OHS)** | Upstream exposes a public (not necessarily publicly accessible) API for many consumers | A service many consumers integrate with |
 | **Separate Ways** | No integration; contexts evolve independently, accepting duplication | Where integration cost exceeds value |
 | **Partnership** | Coordinated evolution between teams whose success is linked; no shared model required | Two contexts that must move together |
@@ -169,7 +169,7 @@ Bounded contexts map naturally to **team boundaries** (Conway's Law: systems mir
 
 > *What this section is for:* the minimum set of ideas without which it stops being strategic DDD.
 
-Everything else in strategic DDD is supporting technique. Without these four, a project is not doing strategic DDD:
+Everything else in strategic DDD is supporting technique. Without these, a project is not doing strategic DDD:
 
 1. **Model with domain experts in a shared language.** Otherwise the design mirrors code structure instead of expressing business knowledge.
 2. **Make model scope explicit.** Without boundaries, the same terms and rules appear to apply everywhere even when their meanings differ.
@@ -194,7 +194,7 @@ Everything else in strategic DDD is supporting technique. Without these four, a 
 
 EventStorming is a facilitated workshop in which people explore a business domain by mapping **what happens, in what order, and why**. Domain experts, frontline operators, developers, and other stakeholders build and walk through a shared visual narrative; the main result is shared understanding, including where accounts disagree.
 
-**Mechanics.** Participants write business-significant, past-tense **events** on sticky notes and arrange them on a shared timeline (blue **commands** = intentions; small yellow **actors**; lilac **policies** = "when X happens, do Y"; green **read models** = information needed to decide; pink **external systems**; magenta **hotspots** = questions/disagreements). Three variants:
+**Mechanics.** Participants write business-significant, past-tense **events** on sticky notes and arrange them on a shared timeline (blue **commands** = intentions; small yellow **actors**; lilac **policies** = "when X happens, do Y"; green **read models** = information needed to decide; pink **external systems**; magenta **hotspots** = questions/disagreements). Variants:
 
 | Format | Focus |
 |---|---|
@@ -202,7 +202,7 @@ EventStorming is a facilitated workshop in which people explore a business domai
 | **Process Modeling** | Examine one workflow incl. exceptions, decisions, reactions |
 | **Design-Level** | Model software behavior for a focused slice; make boundaries and consistency rules explicit |
 
-**DDD outputs.** The timeline and hotspots are direct outputs. Distinct business responsibilities suggest **subdomains**; shifts in meaning, purpose, or rules suggest **candidate bounded contexts**; design-level command decisions and invariants support **aggregate sketches**; agreed and disputed terms seed a **ubiquitous language**. *None of these is established by the board alone* — they are hypotheses to validate against code and evidence.
+**DDD outputs.** The timeline and hotspots are direct outputs. Distinct business responsibilities suggest **subdomains**; shifts in meaning or rules suggest **candidate bounded contexts** (purpose adds a drift risk, not a seam); design-level command decisions and invariants support **aggregate sketches**; agreed and disputed terms seed a **ubiquitous language**. *None of these is established by the board alone* — they are hypotheses to validate against code and evidence.
 
 **Strengths and limits.** Cross-role discussion exposes implicit rules, exceptions, and conflicting terms. It takes scarce expert time and depends on attendance; duplicate or overly fine-grained events can bury the useful story. A workshop board cannot represent or verify code-scale behavior.
 
