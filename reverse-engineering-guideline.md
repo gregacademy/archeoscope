@@ -140,7 +140,7 @@ This is a **candidate Ubiquitous Language**. Retain terms with evidence of share
 
 > *What this section is for:* how to confirm, split, or merge a candidate boundary, using the properties in `strategic-ddd-outline.md` Section 2.5.
 
-Run the tests in order. Stop at the first failure and record it. A candidate that fails does not disappear: it stays on the map as a hypothesis with the failing test named.
+Run the tests in order. Only identity decides the seam. Purpose and autonomy add findings; they do not move the boundary. Translation then shows whether the boundary is real. A failed candidate does not disappear: it stays on the map as a hypothesis with the failing test named.
 
 ```mermaid
 sequenceDiagram
@@ -155,19 +155,18 @@ sequenceDiagram
         An->>M: split at that seam
     else one language and one rule set
         An->>C: state the purpose as one outcome
-        alt two outcomes joined by AND
-            An->>M: split by outcome
-        else one outcome
-            An->>E: find who approves rule changes
-            alt two owners or no owner
-                An->>M: record a shared or unowned region
-            else one owner
-                An->>C: check what must be translated at the edges
-                alt nothing needs translation
-                    An->>M: merge with the neighbour
-                else translation is required
-                    An->>M: record the boundary and its relationships
-                end
+        opt two outcomes joined by AND
+            An->>M: record a drift risk
+        end
+        An->>E: find who approves rule changes
+        alt two owners or no owner
+            An->>M: record a governance finding
+        else one owner
+            An->>C: check what must be translated at the edges
+            alt nothing needs translation
+                An->>M: merge with the neighbour
+            else translation is required
+                An->>M: record the boundary and its relationships
             end
         end
     end
@@ -176,8 +175,8 @@ sequenceDiagram
 | Test | Evidence to collect | Record on the map |
 |---|---|---|
 | Identity | Glossary terms with a source; conflicting definitions | Which terms split, and where |
-| Purpose | A one-sentence purpose from tickets or documents | The outcome statement |
-| Autonomy | Approvers, code owners, release coordination | The owner of each boundary |
+| Purpose | A one-sentence purpose from tickets or documents | The outcome statement, and a drift risk if there are two |
+| Autonomy | Approvers, code owners, release coordination | The owner of each boundary, or the governance gap |
 | Translation | ACLs, mapping code, duplicated schema, contracts | What crosses the boundary and how |
 | Change trace | One rule change across commits, tests, and releases | Whether the change stayed inside |
 

@@ -82,12 +82,15 @@ Language coherence marks a seam. It does not say how wide the context is. Three 
 
 **Autonomy.** One owner with decision rights. The owner can change the model without negotiation. Shared ownership removes the benefit of the boundary. No owner means the region is unowned, not a context.
 
-These properties set the extent. **Size follows from them; it is not a design input.** A context that satisfies all three is as large as it needs to be.
+Identity sets the extent. **The language and its rules steer the size of the context; size is not a design input.** Purpose and autonomy do not move a seam — they test whether the extent can hold.
+
+- **Purpose is a drift check.** Two outcomes on one language predict that the language will diverge. Record it as a risk; split only when the rules already differ.
+- **Autonomy is a governance check.** An unowned region cannot hold its boundary. Two owners cannot change the model without negotiation. Record that as an organizational finding, not as a different as-is boundary.
 
 Two consequences:
 
-- **Too large** — identity or purpose breaks first: competing definitions, a glossary that no single person uses in full, changes that force unrelated changes.
-- **Too small** — autonomy or identity breaks first: no invariants of its own, a language that is a subset of a neighbour's, a context that exists to serve one screen or one job.
+- **Too large** — identity breaks first: competing definitions, a glossary that no single person uses in full, changes that force unrelated changes. A purpose failure usually appears earlier.
+- **Too small** — identity breaks first: no invariants of its own, a language that is a subset of a neighbour's, a context that exists to serve one screen or one job.
 
 **A boundary is real when crossing it costs translation.** If nothing must be mapped, the two sides share a model. This is why context mapping tests a boundary rather than documenting it afterwards.
 
