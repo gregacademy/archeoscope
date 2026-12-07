@@ -78,21 +78,21 @@ Language coherence marks a seam. It does not say how wide the context is. Three 
 
 **Identity.** One model, one language. Each business term has one meaning and each invariant reads as one policy. A term with two meanings is a seam, not a defect to be argued away.
 
-**Purpose.** One outcome. A context exists to produce one result for the business. Two outcomes joined by "and" describe two contexts that share a name.
+**Purpose.** One outcome. A context produces one result for the business. Two outcomes joined by "and" predict that two contexts share a name; they do not prove it.
 
-**Autonomy.** One owner with decision rights. The owner can change the model without negotiation. Shared ownership removes the benefit of the boundary. No owner means the region is unowned, not a context.
+**Autonomy.** One owner with decision rights. The owner can change the model without negotiation. Shared ownership removes the benefit of the boundary. An unowned region can still hold one model; it lacks governance, not existence.
 
 Identity sets the extent. **The language and its rules steer the size of the context; size is not a design input.** Purpose and autonomy do not move a seam — they test whether the extent can hold.
 
 - **Purpose is a drift check.** Two outcomes on one language predict that the language will diverge. Record it as a risk; split only when the rules already differ.
-- **Autonomy is a governance check.** An unowned region cannot hold its boundary. Two owners cannot change the model without negotiation. Record that as an organizational finding, not as a different as-is boundary.
+- **Autonomy is a governance check.** An unowned region has no one to keep the boundary current. Two owners cannot change the model without negotiation. Record that as an organizational finding, not as a different as-is boundary.
 
 Two consequences:
 
 - **Too large** — identity breaks first: competing definitions, a glossary that no single person uses in full, changes that force unrelated changes. A purpose failure usually appears earlier.
-- **Too small** — identity breaks first: no invariants of its own, a language that is a subset of a neighbour's, a context that exists to serve one screen or one job.
+- **Too small** — identity breaks first: no invariants of its own, a language that is a subset of a neighbour's, rules that only pass through to a neighbour.
 
-**A boundary is real when crossing it costs translation.** If nothing must be mapped, the two sides share a model. This is why context mapping tests a boundary rather than documenting it afterwards.
+**A boundary is real when crossing it costs translation.** If nothing must be mapped, the two sides share a model, so propose a merge. Keep them apart only as a recorded governance decision: Separate Ways, or Conformist where the downstream cannot change the shared model. This is why context mapping tests a boundary rather than documenting it afterwards.
 
 Size is not measured by code volume, entity count, service count, screen count, or headcount. A context is not a module, a service, a deployment unit, or a team (Section 2.4).
 
@@ -110,7 +110,7 @@ In practice, bounded contexts become the macro-structure of the system and the o
 
 - Each context owns a self-consistent model.
 - Each context has an explicit **Ubiquitous Language** and takes its name from that language.
-- One team owns each context and has full authority to change its model without negotiation. Shared ownership across teams weakens the boundary.
+- One team owns each context and can change its own model without negotiation, except where a Shared Kernel or a published contract creates a joint obligation. Shared ownership across teams weakens the boundary.
 - Contexts are integrated through explicit, documented relationships (Section 3.3), never through silent sharing.
 
 ### 3.2 Subdomains as an investment strategy
@@ -120,7 +120,7 @@ Subdomains classify *business* problems and tell you where to spend effort:
 | Type | Definition | Investment guidance |
 |---|---|---|
 | **Core Domain** | The part of the business that is **strategically distinctive** — the competitive differentiator | Deepest modeling, best talent, custom-built in-house |
-| **Supporting Subdomain** | Needed to operate, but not differentiating | Custom-built, lean investment |
+| **Supporting Subdomain** | Organization-specific and necessary, but not differentiating | Custom-built, lean investment |
 | **Generic Subdomain** | An industry-solved problem; a standard solution fits | Buy off-the-shelf or use a standard solution |
 
 Critical nuances:
@@ -129,19 +129,19 @@ Critical nuances:
 - The categories **guide investment; they do not dictate build-vs-buy** as a mechanical rule.
 - Category boundaries **shift with business strategy** — what is generic today can become core tomorrow.
 
-Evans' distillation principle: "Make the core small. Apply top talent to the core. Justify investment in any other part by how it supports the distilled core."
+Evans' distillation principle, in paraphrase: keep the core small, apply top talent to it, and justify investment in every other part by how it supports the distilled core.
 
 ### 3.3 Context Mapping — governing integration
 
 The **Context Map** is the diagram of all bounded contexts and their relationships. It is living documentation of the integration architecture.
 
-The context-mapping patterns (the eight Evans patterns, plus Big Ball of Mud as a problem state):
+The context-mapping patterns (Evans' set, plus Big Ball of Mud as a problem state):
 
 | Pattern | Meaning | Typical use |
 |---|---|---|
-| **Anticorruption Layer (ACL)** | A translation facade that protects a downstream model from an upstream model you do not control | Integrating legacy or third-party systems |
+| **Anticorruption Layer (ACL)** | A translation facade that protects a downstream model from an upstream model you do not control, or one that does not fit your model | Integrating legacy or third-party systems |
 | **Shared Kernel** | A small, jointly-owned slice of model/code shared between contexts, under joint change control | Two contexts with a genuinely shared, stable concept |
-| **Customer/Supplier** | Upstream supplier serves downstream customer under a negotiated contract the customer tests | Internal supplier–consumer relationships |
+| **Customer/Supplier** | Downstream needs shape upstream planning; the contract is negotiated, and verification is joint | Internal supplier–consumer relationships |
 | **Conformist** | Downstream adopts the upstream model and language as-is, no translation | A dominant external system worth conforming to |
 | **Published Language** | A documented interchange format decoupling contexts | Industry standards (e.g., ISO 20022), OpenAPI contracts |
 | **Open Host Service (OHS)** | Upstream exposes a public (not necessarily publicly accessible) API for many consumers | A service many consumers integrate with |

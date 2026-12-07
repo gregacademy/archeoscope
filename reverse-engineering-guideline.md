@@ -140,7 +140,7 @@ This is a **candidate Ubiquitous Language**. Retain terms with evidence of share
 
 > *What this section is for:* how to confirm, split, or merge a candidate boundary, using the properties in `strategic-ddd-outline.md` Section 2.5.
 
-Run the tests in order. Only identity decides the seam. Purpose and autonomy add findings; they do not move the boundary. Translation then shows whether the boundary is real. A failed candidate does not disappear: it stays on the map as a hypothesis with the failing test named.
+Run the tests in order. Only identity decides the seam. Purpose and autonomy add findings; they do not move the boundary. Translation always runs, including after a governance finding. A candidate that remains uncertain does not disappear: it stays on the map as a named hypothesis.
 
 ```mermaid
 sequenceDiagram
@@ -152,23 +152,23 @@ sequenceDiagram
     An->>C: list terms and invariants
     An->>E: attach a source to each term and rule
     alt a term or rule has two meanings
-        An->>M: split at that seam
+        An->>M: split at that seam, retest both sides
     else one language and one rule set
         An->>C: state the purpose as one outcome
         opt two outcomes joined by AND
             An->>M: record a drift risk
         end
-        An->>E: find who approves rule changes
-        alt two owners or no owner
+        An->>E: check decision rights
+        opt two owners or no owner
             An->>M: record a governance finding
-        else one owner
-            An->>C: check what must be translated at the edges
-            alt nothing needs translation
-                An->>M: merge with the neighbour
-            else translation is required
-                An->>M: record the boundary and its relationships
-            end
         end
+        An->>C: check what must be translated at the edges
+        alt translation is required
+            An->>M: record the boundary and its relationships
+        else nothing needs translation
+            An->>M: propose a merge
+        end
+        Note over An,M: unsettled evidence stays a named hypothesis
     end
 ```
 
@@ -176,9 +176,9 @@ sequenceDiagram
 |---|---|---|
 | Identity | Glossary terms with a source; conflicting definitions | Which terms split, and where |
 | Purpose | A one-sentence purpose from tickets or documents | The outcome statement, and a drift risk if there are two |
-| Autonomy | Approvers, code owners, release coordination | The owner of each boundary, or the governance gap |
+| Autonomy | Approvers, decision records, operator testimony | The owner of each boundary, or the governance gap |
 | Translation | ACLs, mapping code, duplicated schema, contracts | What crosses the boundary and how |
-| Change trace | One rule change across commits, tests, and releases | Whether the change stayed inside |
+| Change trace | One rule change: which code, tests, schema, contracts, and releases must move | Local, documented crossing, silent dependency, or inconclusive |
 
 The change trace (Section 7) is the dynamic check: it walks one rule change through the system. Run it after the static tests and record the result as supporting evidence, not proof.
 
@@ -228,15 +228,19 @@ sequenceDiagram
 
 Compressed checklist:
 
-| Evidence in the code | Pattern |
+| Evidence in the code or organization | Pattern |
 |---|---|
 | Translation layer protecting local rules | Anticorruption Layer |
 | Jointly governed shared code + compatibility tests | Shared Kernel |
 | Stable public contract, many consumers | Open Host Service |
 | Standard interchange format between contexts | Published Language |
 | Team copies upstream model verbatim | Conformist |
+| Downstream requirements shape upstream planning | Customer/Supplier |
+| Two teams coordinate releases by agreement | Partnership |
 | No integration, deliberate duplication | Separate Ways |
 | Tangled dependencies, no coherent language | Big Ball of Mud — region to contain, not a pattern |
+
+Patterns combine. Open Host Service usually appears with Published Language. An Anticorruption Layer sits on the downstream side of a Conformist or Customer/Supplier relationship. Record the relationship and the mechanism separately.
 
 A common utility library or an ungoverned shared schema is **not** a Shared Kernel. Do not force labels: if no pattern matches, describe the relationship factually and mark it uncertain.
 

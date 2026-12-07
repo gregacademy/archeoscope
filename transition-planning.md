@@ -19,7 +19,14 @@ If your goal is understanding the current state — not changing it — do not l
 
 > *What this section is for:* the preconditions — do not start until these evidence-backed artifacts exist.
 
-The artifacts above are the raw material. This document assumes they exist and are evidence-backed. If they do not, return to the reverse-engineering guideline first.
+The raw material is four artifacts from the reverse-engineering guideline (Section 9):
+
+- **As-is context map** with relationships and confidence levels.
+- **Subdomain map** with a core / supporting / generic classification where strategy is known.
+- **Context ↔ subdomain matrix** showing overlaps, gaps, and manual work.
+- **Evidence board and structural map** behind each boundary decision.
+
+Do not start until these exist and are evidence-backed. Where a classification is unknown, record it as unknown, and defer any decision that depends on it. If the artifacts are missing, return to the reverse-engineering guideline first.
 
 ## 3. Core idea
 
