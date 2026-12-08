@@ -2,7 +2,7 @@
 
 > *What this file is for:* recognise boundary and model shapes in PHP code. Each section names the shape and its question, states what to look for, and shows the anti and the positive form. The examples are the ledger.
 >
-> The boundary and model rules live in `strategic-ddd-outline.md` §2.2–§2.5 and §3.3. These pairs are recognition aids, not rules.
+> These pairs are recognition aids, not rules.
 >
 > Archetypes, not a program. Placeholder namespaces. Comment bodies. Native PHP, no framework. The anti and the positive use parallel identifiers; the difference is the shape. A shape is a prompt to look for evidence, not a verdict.
 >
