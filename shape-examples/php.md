@@ -65,15 +65,18 @@ namespace App\Orders;
 final class Order
 {
     public function __construct(
-        public SalesOrder|FulfillmentOrder $order,
+        public SalesOrder|FulfillmentOrder $order, // two meanings
     ) {}
+
+    public function salesTotal(): Money { /* sales policy */ }
+    public function fulfillmentCost(): Money { /* fulfillment policy */ }
 }
 
 final class OrderTotal
 {
     public function total(Order $order): Money
     {
-        return $order->salesTotal() + $order->fulfillmentCost(); // two policies
+        return $order->salesTotal()->add($order->fulfillmentCost()); // two policies
     }
 }
 ```
@@ -281,14 +284,14 @@ namespace App\Sales;
 interface OrderAccepted
 {
     public function orderId(): string;
-    public function acceptedAt(): DateTimeImmutable;
+    public function acceptedAt(): \DateTimeImmutable;
 }
 
 namespace App\Fulfillment;
 
 final class AcceptedOrderListener
 {
-    public function handle(OrderAccepted $event): void
+    public function handle(\App\Sales\OrderAccepted $event): void
     {
         // translate the contract into the fulfillment model
     }
@@ -349,7 +352,7 @@ namespace App\Fulfillment;
 
 final class AcceptedOrderListener
 {
-    public function handle(OrderAccepted $event): void
+    public function handle(\App\Sales\OrderAccepted $event): void
     {
         // no call back into Sales
     }
@@ -379,22 +382,12 @@ final class OrderService
 ```php
 <?php
 // POSITIVE — ACL first, one slice, the system stays green
-namespace App\Orders\Legacy;
+namespace App\Orders\New;
 
 interface OrderPort
 {
     public function accept(Order $order): void;
 }
-
-final class LegacyOrderAdapter implements OrderPort
-{
-    public function accept(Order $order): void
-    {
-        // translate the local model to the legacy call
-    }
-}
-
-namespace App\Orders\New;
 
 final class AcceptOrder
 {
@@ -403,6 +396,16 @@ final class AcceptOrder
     public function handle(Order $order): void
     {
         $this->legacy->accept($order);
+    }
+}
+
+namespace App\Orders\Legacy;
+
+final class LegacyOrderAdapter implements \App\Orders\New\OrderPort
+{
+    public function accept(\App\Orders\New\Order $order): void
+    {
+        // translate the local model to the legacy call
     }
 }
 ```
