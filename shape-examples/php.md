@@ -1,43 +1,18 @@
-# Shape Examples — PHP
+# Shapes — PHP
 
-> *What this file is for:* the PHP surface for `shape-catalog.md`. It renders the current catalog shapes as anti/positive pairs.
+> *What this file is for:* recognise boundary and model shapes in PHP code. Each section names the shape and its question, states what to look for, and shows the anti and the positive form. The examples are the ledger.
 >
-> These are archetypes, not a program. Placeholder namespaces. Comment bodies. No framework. The anti and the positive use parallel identifiers; the difference is the shape.
+> The boundary and model rules live in `strategic-ddd-outline.md` §2.2–§2.5 and §3.3. These pairs are recognition aids, not rules.
 >
-> The catalog is the source of truth for shape names, signatures, and sources. This file shows the PHP form. The ledger routes here when the project uses PHP.
-
-## Coverage
-
-| Shape | Status |
-|---|---|
-| `UnitOrSeam` | rendered |
-| `OneMeaningOrFused` | rendered |
-| `LogicInView` | rendered |
-| `OneTruthOrCopies` | rendered |
-| `ContractOrSharedArtifact` | rendered |
-| `SparseCutOrTangle` | rendered |
-| `SliceOrRewrite` | rendered |
-| `PrimitiveOrValue` | rendered |
-| `RecordOrModel` | rendered |
-| `GodOrSliced` | rendered |
-| `EarnedOrEmpty` | pending |
-| `RealOrNominal` | pending |
-| `OneOwnerOrShared` | pending |
-| `OneOutcomeOrDrift` | pending |
-| `EvidenceOrLabel` | pending |
-| `MudOrSize` | pending |
-| `ObservedOrAsserted` | pending |
-
-## Reading the snippets
-
-- `// ANTI —` names the failure shape and its effect.
-- `// POSITIVE —` names the shape that keeps the boundary honest.
-- `/* ... */` marks a body that does not matter to the shape.
-- Identifiers are roles, not real class names. The snippet does not run as a set.
+> Archetypes, not a program. Placeholder namespaces. Comment bodies. Native PHP, no framework. The anti and the positive use parallel identifiers; the difference is the shape. A shape is a prompt to look for evidence, not a verdict.
+>
+> `// ANTI —` names the failure shape and its effect. `// POSITIVE —` names the shape that keeps the boundary honest. `/* ... */` marks a body that does not matter to the shape.
 
 ## UnitOrSeam
 
-### Anti
+*Is the boundary a technical unit, or a language seam?*
+
+**Look for:** a namespace named after a deployment unit, a team, or a repository folder that holds terms from several business outcomes.
 
 ```php
 <?php
@@ -53,8 +28,6 @@ final class OrderService
     public function dispatch(FulfillmentOrder $order): void { /* ... */ }
 }
 ```
-
-### Positive
 
 ```php
 <?php
@@ -80,7 +53,9 @@ final class DispatchOrder
 
 ## OneMeaningOrFused
 
-### Anti
+*Does one term carry one meaning?*
+
+**Look for:** a union type or two same-named properties, and one method that reads both meanings.
 
 ```php
 <?php
@@ -102,8 +77,6 @@ final class OrderTotal
     }
 }
 ```
-
-### Positive
 
 ```php
 <?php
@@ -135,7 +108,9 @@ final class SalesOrderTranslator
 
 ## LogicInView
 
-### Anti
+*Does the view decide, or does it render a decision made elsewhere?*
+
+**Look for:** totals, discounts, eligibility, or status computed in a template; the same rule copied into each surface.
 
 ```php
 <?php
@@ -161,8 +136,6 @@ final class SalesOrderTranslator
     </tr>
 <?php endforeach; ?>
 ```
-
-### Positive
 
 ```php
 <?php
@@ -214,7 +187,9 @@ final class ListOrders
 
 ## OneTruthOrCopies
 
-### Anti
+*Is there one writer and one source per fact?*
+
+**Look for:** two repositories writing one column, one rule reimplemented in two contexts, or one column carrying two lifecycles. A read replica or a published projection is a derived view, not a second writer.
 
 ```php
 <?php
@@ -239,8 +214,6 @@ final class InvoiceRepository
     }
 }
 ```
-
-### Positive
 
 ```php
 <?php
@@ -272,7 +245,9 @@ final class InvoiceTotal
 
 ## ContractOrSharedArtifact
 
-### Anti
+*Is the integration an explicit contract?*
+
+**Look for:** two contexts writing one table, a shared package with no versioned contract and no named owner, or a contract whose callers must know storage or SQL. A jointly governed and compatibility-tested Shared Kernel is not the anti.
 
 ```php
 <?php
@@ -298,8 +273,6 @@ final class FulfillmentRepository
 }
 ```
 
-### Positive
-
 ```php
 <?php
 // POSITIVE — one contract at the edge; each context owns its model
@@ -324,7 +297,9 @@ final class AcceptedOrderListener
 
 ## SparseCutOrTangle
 
-### Anti
+*Do dependencies point one way?*
+
+**Look for:** cyclic imports or calls, direct instantiation across a boundary, event order that only runtime reveals, and shared mutable state.
 
 ```php
 <?php
@@ -349,8 +324,6 @@ final class FulfillmentService
     }
 }
 ```
-
-### Positive
 
 ```php
 <?php
@@ -385,7 +358,9 @@ final class AcceptedOrderListener
 
 ## SliceOrRewrite
 
-### Anti
+*Is the change incremental?*
+
+**Look for:** a big-bang replacement, a new model and a new store with no adapter, and team changes before the contexts are visible.
 
 ```php
 <?php
@@ -400,8 +375,6 @@ final class OrderService
     }
 }
 ```
-
-### Positive
 
 ```php
 <?php
@@ -436,7 +409,9 @@ final class AcceptOrder
 
 ## PrimitiveOrValue
 
-### Anti
+*Does the type carry the meaning, or is it a raw primitive?*
+
+**Look for:** magic strings and integers, booleans that encode a state, a money amount, phone number, or identifier passed as a primitive, and validation repeated at call sites. A primitive at an API or storage edge is not this shape.
 
 ```php
 <?php
@@ -452,8 +427,6 @@ final class Order
     ) {}
 }
 ```
-
-### Positive
 
 ```php
 <?php
@@ -497,7 +470,9 @@ final class Order
 
 ## RecordOrModel
 
-### Anti
+*Is the object a record, or does it carry the rule?*
+
+**Look for:** accessors only, a service that computes the model's total, and a method that reads another object's data more than its own.
 
 ```php
 <?php
@@ -525,8 +500,6 @@ final class OrderService
     }
 }
 ```
-
-### Positive
 
 ```php
 <?php
@@ -570,7 +543,9 @@ final class AcceptOrder
 
 ## GodOrSliced
 
-### Anti
+*Is one object one responsibility, or all responsibilities?*
+
+**Look for:** a class with many unrelated public methods, referenced by most modules, that changes again with every unrelated feature. Size alone is not the property.
 
 ```php
 <?php
@@ -587,8 +562,6 @@ final class OrderManager
     public function report(): array { /* ... */ }
 }
 ```
-
-### Positive
 
 ```php
 <?php
