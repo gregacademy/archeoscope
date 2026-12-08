@@ -1,6 +1,6 @@
 # Shapes — PHP
 
-> *What this file is for:* recognise boundary and model shapes in PHP code. Each section names the shape and its question, states what to look for, and shows the anti and the positive form. The examples are the ledger.
+> *What this file is for:* recognise boundary and model shapes in PHP code while you map the current state. Each section names the shape and its question, states what to look for, and shows the anti and the positive form.
 >
 > These pairs are recognition aids, not rules.
 >
