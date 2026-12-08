@@ -321,7 +321,7 @@ Read: a shared table made both services appear bound to the rule. If the couplin
 - What changed: local rules and tests, contracts and their owners, transaction boundaries, release coordination.
 - What stayed stable: recorded as evidence, separate from prediction.
 - Which map did the trace stress: the context map (missing/misdirected dependencies), the subdomain map (missing/misplaced responsibility — check with business experts), or the context ↔ subdomain matrix.
-- Which shape marks the trace confirmed: a mark that recurs across traces is structural; a mark that does not is local.
+- Which shape marks the trace confirmed or added: a mark that recurs across traces gains confidence; a mark seen once stays a hypothesis.
 
 ---
 
