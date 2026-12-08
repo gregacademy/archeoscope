@@ -20,6 +20,8 @@ To start from a remote repository in Pi, run `/skill:ddd-reverse-engineer https:
 | `strategic-ddd-outline.md` | Concepts: what strategic DDD is, epistemic + operational view, pattern glossary | Understanding terminology / theory |
 | `reverse-engineering-guideline.md` | How-to: build as-is maps (subdomains, bounded contexts, context map) of an existing codebase | Goal: understand the current state |
 | `transition-planning.md` | How-to: turn as-is findings into a preserve / protect / change plan and extraction sequence | Goal: improvement after discovery |
+| `shape-catalog.md` | Recognition index: boundary and model shapes, anti/positive pairs, signatures | Reviewing a design or a current-state map |
+| `shape-examples/php.md` | PHP renderings of the catalog shapes | The project uses PHP |
 | `ddd-index.md` | This ledger | Always first |
 
 ## Phase flow
@@ -30,6 +32,8 @@ The goals build on each other:
 2. **Current-state discovery** — `reverse-engineering-guideline.md`; consumes outline definitions
 3. **Transition / improvement** — `transition-planning.md`; consumes discovery artifacts (context map, subdomain map, matrix, classification)
 
+**Shape review** is a cross-phase lookup. It does not add a phase and does not replace discovery or transition.
+
 ## Goals → what to load
 
 | If your goal is… | Builds on | Load |
@@ -37,9 +41,22 @@ The goals build on each other:
 | Understand strategic DDD concepts | — | `strategic-ddd-outline.md` |
 | Reverse-engineer the current state of an existing codebase | Outline definitions | `reverse-engineering-guideline.md` (+ outline §2.3–§2.5 boundary model, §3.1–§3.3 operational model) |
 | Plan a transition / improvement after discovery | Discovery artifacts (context map, UL glossary, subdomain map, matrix, classification) | `transition-planning.md` (+ outline §2.5 boundary properties, §3.3 for patterns) |
+| Review a proposed design or an existing system for boundary and model shapes | Outline §2.2–§2.5, §3.3 | `shape-catalog.md` + the language surface for the project's stack (see below) |
+
+## Shape review route
+
+The shape catalog is language-neutral. The examples are per stack. Use the stack signal, not a guess:
+
+| Stack signal | Surface |
+|---|---|
+| `composer.json`, or PHP source as the primary stack | `shape-examples/php.md` |
+| no match | `shape-catalog.md` only; ask for the stack |
+
+The ledger is the only router. The catalog names the shapes; the surface shows the code. Add a new surface with one file and one row here. Do not add a pointer from the catalog to the surface.
 
 ## Notes
 
 - **Self-contained:** no notebook pages or prior memory are assumed. If you later want agent-memory reuse, create it from these documents — not the other way around.
 - **As-is vs target:** the reverse-engineering guideline stops at discovery; improvement is a separate activity (`transition-planning.md`). Do not mix them.
+- **Shape review is optional.** Use `shape-catalog.md` when you need to recognize a boundary or model shape. It is a lookup, not a gate; it does not add a phase.
 - **Mermaid diagrams** inside the `.md` files are the source of truth. When editing them, verify compilation with `tools/mmd-verify.sh <file.md>` (workspace-local, no `/tmp` dependency; requires the globally installed `mmdc` binary, Python 3, and a Chromium-capable environment; each run wipes `tools/mmd-verify/work/`).
