@@ -186,7 +186,7 @@ The change trace (Section 7) is the dynamic check: it walks one rule change thro
 
 ### 5.2 Draw the map and recognize patterns
 
-Propose boundaries where **language and rules cohere**, and confirm each with the tests in Section 5.1. Transaction scope is not a boundary test: several contexts can change data in one transaction, and one context can span several transactions. Read it only as evidence of write coupling. For every integration, record the contract owner, upstream/downstream direction, mechanism, and whether it is a dependency or plain data flow. Then recognize patterns:
+Propose boundaries where **language and rules cohere**, and confirm each with the tests in Section 5.1. Transaction scope is not a boundary test: several contexts can change data in one transaction, and one context can span several transactions. Read it only as evidence of write coupling. Module composition is not a boundary test either: a module that carries rules of several contexts is a **mixed module**, a crossing at module granularity. Mark it on the structural map as architecturally load-bearing — the foreign rules, the context that owns each one, and what breaks in each context when that rule changes. For every integration, record the contract owner, upstream/downstream direction, mechanism, and whether it is a dependency or plain data flow. Then recognize patterns:
 
 ```mermaid
 sequenceDiagram

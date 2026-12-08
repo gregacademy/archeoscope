@@ -88,6 +88,8 @@ Consequences:
 
 Size is not measured by code volume, entity count, service count, screen count, or headcount. A context is not a module, a service, a deployment unit, or a team (Section 2.4).
 
+A module may carry rules from more than one context. That is a **mixed module**: a crossing at module granularity, not a misplaced folder. It does not move the seam, because location is not an identity test. Record which rules are foreign and which context owns each one. A cluster of mixed modules with mutual writes is what a Big Ball of Mud region looks like from the inside.
+
 ---
 
 ## 3. The operational dimension — how strategic DDD guides action
@@ -137,7 +139,7 @@ The context-mapping vocabulary (Evans' patterns, plus Big Ball of Mud):
 | **Open Host Service (OHS)** | Upstream exposes a public (not necessarily publicly accessible) API for many consumers | A service many consumers integrate with |
 | **Separate Ways** | No integration; contexts evolve independently, accepting duplication | Where integration cost exceeds value |
 | **Partnership** | Coordinated evolution between teams whose success is linked; no shared model required | Two contexts that must move together |
-| **Big Ball of Mud** | A region that holds business logic but no reliable internal boundary — no term has one meaning, no invariant reads as one policy. Size, age, deployment count, and test coverage are not the property. A problem state, not a pattern. | To be identified, contained, and incrementally carved out |
+| **Big Ball of Mud** | A region that holds business logic but no reliable internal boundary — no term has one meaning, no invariant reads as one policy. Size, age, deployment count, and test coverage are not the property. A problem state, not a pattern; it accumulates mixed modules with mutual writes (Section 2.5). | To be identified, contained, and incrementally carved out |
 
 ### 3.4 Distillation and the Core Domain
 
