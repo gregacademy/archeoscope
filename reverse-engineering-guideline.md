@@ -182,6 +182,8 @@ sequenceDiagram
 
 The change trace (Section 7) is the dynamic check: it walks one rule change through the system. Run it after the static tests and record the result as supporting evidence, not proof.
 
+**Shape marks.** The tests above leave marks in the code. While you trace, name the anti-shape you meet and record the shape name, the path, and a source on the same evidence board. The pairs live in the shape surface the ledger names for the project's stack; a stack without a surface uses the shape names and questions, not the code. Boundary marks (`UnitOrSeam`, `OneMeaningOrFused`, `OneTruthOrCopies`, `ContractOrSharedArtifact`, `SparseCutOrTangle`) support a weak boundary or a misplaced seam. Model and structure marks (`LogicInView`, `PrimitiveOrValue`, `RecordOrModel`, `GodOrSliced`) are findings inside a context. A mark is evidence, not a verdict: one symptom stays a hypothesis, a repeat across traces raises confidence, and a missing mark proves nothing.
+
 ### 5.2 Draw the map and recognize patterns
 
 Propose boundaries where **language and rules cohere**, and confirm each with the tests in Section 5.1. Transaction scope is not a boundary test: several contexts can change data in one transaction, and one context can span several transactions. Read it only as evidence of write coupling. For every integration, record the contract owner, upstream/downstream direction, mechanism, and whether it is a dependency or plain data flow. Then recognize patterns:
@@ -319,6 +321,7 @@ Read: a shared table made both services appear bound to the rule. If the couplin
 - What changed: local rules and tests, contracts and their owners, transaction boundaries, release coordination.
 - What stayed stable: recorded as evidence, separate from prediction.
 - Which map did the trace stress: the context map (missing/misdirected dependencies), the subdomain map (missing/misplaced responsibility — check with business experts), or the context ↔ subdomain matrix.
+- Which shape marks the trace confirmed or added: a mark that recurs across traces gains confidence; a mark seen once stays a hypothesis.
 
 ---
 
@@ -345,6 +348,7 @@ Read: a shared table made both services appear bound to the rule. If the couplin
 - **Evidence board** with cases, sources, and open questions
 - Draft **subdomain map** (business responsibilities, as-is)
 - **Structural map** (modules, coupling, ownership, transactions)
+- **Shape marks** on weak boundaries: shape name, path, source, and confidence
 - **Candidate Ubiquitous Language glossary** with terms and meanings by context
 - **As-is context map** with relationships and confidence levels
 - **Context ↔ subdomain matrix** (overlaps, gaps, manual work)
