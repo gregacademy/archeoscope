@@ -8,11 +8,12 @@ The kit starts from a fresh context. It needs no notebooks and no earlier notes.
 
 ## Contents
 
-The kit is a set of method documents and an agent skill. They run the same analysis each time, in the steps below.
+The kit is a set of method documents and thin project skills. They run the same analysis each time, in the steps below.
 
 1. **Concepts** — `strategic-ddd-outline.md`: what strategic DDD is (epistemic and operational views) and the pattern glossary, including §3.3 context mapping.
 2. **Current state** — `reverse-engineering-guideline.md`: how to map an existing codebase. Start from the code. Produce current-state subdomains, bounded contexts, and a context map. Test each boundary on the language and rules that hold inside it. Use EventStorming only to fill gaps; the operator supplies the business knowledge.
 3. **Transition** — `transition-planning.md`: how to turn current-state findings into a preserve, protect, change plan and an extraction sequence.
+4. **Change review** — `review-guideline.md`: how to test one change against the big picture. The review fails fast when no map exists, or when the combined maps lack a required section. It then probes for unowned or duplicated logic, unenforced invariants, lifecycle gaps, and stale map claims. It consumes an existing map as a document input; it does not rely on agent memory.
 
 Step 2 also carries **shape marks**: `shape-examples/php/` gives each boundary and model shape its own PHP file — the question, the evidence to look for, and an anti/positive pair in comments and code. A mark supports a weak boundary; it never draws one.
 
@@ -34,7 +35,7 @@ Prerequisites:
 
 The script deletes its `work/` directory on each run and writes no files to `/tmp`.
 
-## Using the skill
+## Using the skills
 
 In a Pi harness, run:
 
@@ -42,7 +43,15 @@ In a Pi harness, run:
 /skill:ddd-reverse-engineer https://github.com/OWNER/REPO
 ```
 
-The skill clones the repository (HTTPS only; it rejects embedded credentials) and follows the current-state route in `ddd-index.md`. It reads `PI_MODEL` and `PI_REASONING_LEVEL` to name the run directory. Where GitHub access is available, it uses the `gh` CLI to find linked docs, issues, PRs, and wiki pages; if a source is not accessible, it records that and continues. The skill is plain Markdown, so other harnesses can load it, but must supply those two environment variables.
+The skill clones the repository (HTTPS only; it rejects embedded credentials) and follows the current-state route in `ddd-index.md`. It reads `PI_MODEL` and `PI_REASONING_LEVEL` to name the run directory. Where GitHub access is available, it uses the `gh` CLI to find linked docs, issues, PRs, and wiki pages; if a source is not accessible, it records that and continues. Both skills are plain Markdown, so other harnesses can load them; the reverse-engineering skill must receive those two environment variables.
+
+To review a change against an existing map, run:
+
+```
+/skill:ddd-change-review <change-reference> <map-path>...
+```
+
+The review skill accepts a pull request, base and head refs, or a diff. It accepts one or more big-picture maps: a general map, a change-scoped map, or both. It resolves explicit paths first, then the current run directory, and stops when no map resolves. A missing required section also stops the review before analysis.
 
 ## Repository layout
 
@@ -54,9 +63,11 @@ ddd-index.md                               ledger, sole entry point
 strategic-ddd-outline.md                   concepts
 reverse-engineering-guideline.md           current-state discovery method
 transition-planning.md                     transition and improvement
+review-guideline.md                        change review against the big picture
 shape-examples/php/                         one shape per PHP file: question, evidence cue, anti/positive pair
 AGENTS.md                                  working conventions for agent sessions
 .pi/skills/ddd-reverse-engineer/SKILL.md   thin project skill
+.pi/skills/ddd-change-review/SKILL.md      thin project skill
 tools/mmd-verify.sh                        mermaid verification script
 tools/mmd-verify/puppeteer-config.json     mmdc config
 ```

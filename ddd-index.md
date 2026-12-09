@@ -13,6 +13,8 @@
 
 To start from a remote repository in Pi, run `/skill:ddd-reverse-engineer https://github.com/OWNER/REPO` from this workspace. The [project skill](.pi/skills/ddd-reverse-engineer/SKILL.md) follows the current-state route below.
 
+To review a change against an existing big-picture map, run `/skill:ddd-change-review` with a change reference and one or more map paths. The [project skill](.pi/skills/ddd-change-review/SKILL.md) follows the review route below.
+
 ## Document inventory
 
 | Doc | Content | When to load |
@@ -20,6 +22,7 @@ To start from a remote repository in Pi, run `/skill:ddd-reverse-engineer https:
 | `strategic-ddd-outline.md` | Concepts: what strategic DDD is, epistemic + operational view, pattern glossary | Understanding terminology / theory |
 | `reverse-engineering-guideline.md` | How-to: build as-is maps (subdomains, bounded contexts, context map) of an existing codebase | Goal: understand the current state |
 | `transition-planning.md` | How-to: turn as-is findings into a preserve / protect / change plan and extraction sequence | Goal: improvement after discovery |
+| `review-guideline.md` | How-to: test a change against the big picture; fail-fast input gate, defect probes, reconciliation, review delivery | Goal: review a change against an existing big-picture map |
 | `shape-examples/php/` | One PHP file per shape: question, evidence cue, anti/positive pair | Marking weak boundaries while mapping the current state in PHP |
 | `ddd-index.md` | This ledger | Always first |
 
@@ -33,6 +36,8 @@ The goals build on each other:
 
 **Shape marks** run inside current-state discovery: the guideline names the anti-shapes met while tracing, and the pairs live in the surface for the project's stack. Marks do not add a phase and do not replace the rule trace.
 
+**Change review** is cross-cutting. It consumes discovery artifacts, tests one change against them, and records corrections to the map. It is not a phase, and it does not redraw the as-is map except through recorded corrections.
+
 ## Goals → what to load
 
 | If your goal is… | Builds on | Load |
@@ -40,6 +45,7 @@ The goals build on each other:
 | Understand strategic DDD concepts | — | `strategic-ddd-outline.md` |
 | Reverse-engineer the current state of an existing codebase | Outline definitions | `reverse-engineering-guideline.md` (+ outline §2.3–§2.5 boundary model, §3.1–§3.3 operational model; the shape surface for code marks, below) |
 | Plan a transition / improvement after discovery | Discovery artifacts (context map, UL glossary, subdomain map, matrix, classification, shape marks) | `transition-planning.md` (+ outline §2.5 boundary properties, §3.3 for patterns) |
+| Review a change against the big picture | Discovery artifacts (subdomain map, context map, UL glossary, matrix, invariants, findings) | `review-guideline.md` (+ outline §2.5 boundary properties, §3.3 for patterns) |
 
 ## Code-shape surface
 
