@@ -1,6 +1,6 @@
 # DDD Knowledge Ledger — Entry Point
 
-> **Assumption:** this workspace is the bootstrap area for DDD-expert sessions starting from a fresh context — no pre-existing notebooks, no external memory. The documents in this folder *are* the knowledge base. Read only what your goal needs.
+> **Assumption:** this workspace is the bootstrap area for DDD-expert sessions starting from a fresh context — no prior notes, no external memory. The documents in this folder *are* the knowledge base. Read only what your goal needs.
 
 ---
 
@@ -11,9 +11,9 @@
 3. Load the listed documents — and nothing else.
 4. Use those documents for the method and the project’s sources for evidence.
 
-To start from a remote repository in Pi, run `/skill:ddd-reverse-engineer https://github.com/OWNER/REPO` from this workspace. The [project skill](.pi/skills/ddd-reverse-engineer/SKILL.md) follows the current-state route below.
+To start from a remote repository, use the `ddd-reverse-engineer` skill and pass the URL. The [skill](.agents/skills/ddd-reverse-engineer/SKILL.md) follows the current-state route below.
 
-To review a change against an existing big-picture map, run `/skill:ddd-change-review` with a change reference and one or more map paths. The [project skill](.pi/skills/ddd-change-review/SKILL.md) follows the review route below.
+To review a change against an existing big-picture map, use the `ddd-change-review` skill and pass a change reference and one or more map paths. The [skill](.agents/skills/ddd-change-review/SKILL.md) follows the review route below.
 
 ## Document inventory
 
@@ -60,7 +60,7 @@ The ledger is the only router. Add a stack with one directory and one row here. 
 
 ## Notes
 
-- **Self-contained:** no notebook pages or prior memory are assumed. If you later want agent-memory reuse, create it from these documents — not the other way around.
+- **Self-contained:** no agent memory or prior notes are assumed. If you later want agent-memory reuse, create it from these documents — not the other way around.
 - **As-is vs target:** the reverse-engineering guideline stops at discovery; improvement is a separate activity (`transition-planning.md`). Do not mix them.
 - **Shape marks are evidence.** Record each mark with a source and a confidence. The method is in `reverse-engineering-guideline.md` §5.1; a clean region is not proven by the absence of marks.
 - **Mermaid diagrams** inside the `.md` files are the source of truth. When editing them, verify compilation with `tools/mmd-verify.sh <file.md>` (workspace-local, no `/tmp` dependency; requires the globally installed `mmdc` binary, Python 3, and a Chromium-capable environment; each run wipes `tools/mmd-verify/work/`).

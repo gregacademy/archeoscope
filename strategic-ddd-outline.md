@@ -4,7 +4,7 @@
 
 ## Purpose
 
-This document defines the concepts behind strategic Domain-Driven Design — its complementary dimensions (how it relates to *knowledge* and how it guides *action*) and the load-bearing core every other DDD practice depends on. It is self-contained; no notebook or prior memory is assumed when using it.
+This document defines the concepts behind strategic Domain-Driven Design — its complementary dimensions (how it relates to *knowledge* and how it guides *action*) and the load-bearing core every other DDD practice depends on. It is self-contained; no agent memory or prior notes are assumed when using it.
 
 ---
 
