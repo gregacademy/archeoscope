@@ -96,25 +96,6 @@ The review has two jobs: test the change against the map, and test the map again
 
 > *What this section is for:* the stage order, the gates, and the evidence each stage must leave.
 
-```mermaid
-flowchart TD
-    A[Change reference and map paths] --> B{Maps resolve?}
-    B -- no --> X[Stop: report searched paths]
-    B -- yes --> C{Combined sections complete?}
-    C -- no --> Y[Stop: report missing sections]
-    C -- yes --> D[Pin base and head; build the anchor set]
-    D --> E[Place the change on the map]
-    E --> F[Probe unowned and duplicated logic]
-    E --> G[Probe invariant enforcement]
-    F --> H[Trace the data lifecycle when data changes]
-    G --> H
-    H --> I[Reconcile with map findings in both directions]
-    I --> J[Build the findings ledger]
-    J --> K[Human checkpoint]
-    K --> L[Deliver inline and standalone notes]
-    I --> M[Record map corrections]
-```
-
 | Stage | Action | Exit evidence |
 |---|---|---|
 | 0 | Validate inputs | resolved map paths, required sections present |
@@ -127,7 +108,7 @@ flowchart TD
 | 7 | Build the ledger | one evidence-backed claim per finding |
 | 8 | Checkpoint | confirmed set, grouping, language, delivery |
 | 9 | Deliver | verified anchors, existing threads read, notes posted |
-| 10 | Record | findings, corrections, diagram and comment artifacts |
+| 10 | Record and return | findings, corrections, diagram and comment artifacts; paths and status |
 
 ---
 
@@ -186,7 +167,7 @@ Compare the two sets. Report:
 
 A multi-context change is a signal, not a finding. Flag a specific defect: a bypassed translation, a duplicated rule, an incompatible consumer, or an unsafe intermediate state.
 
-Require evidence proportionate to risk: a contract test, shared-kernel consultation, or a rollout and rollback plan. Prefer the smallest independently safe change. When an API or schema must change, use expand, migrate, contract. Keep a change together when splitting would break the build or an invariant and no useful compatibility seam exists. An atomic merge does not make separate deployments atomic.
+Require evidence proportionate to risk: a contract test, shared-kernel consultation, or a rollout and rollback plan.
 
 If local changes repeatedly need coordinated edits, review the boundary, not the PR count. This follows the relationship checks in `strategic-ddd-outline.md` §3.3.
 
@@ -225,7 +206,7 @@ Review adds two rules:
 - a change that creates or worsens a mark is a finding;
 - a change that removes a mark is a correction to the map.
 
-Record the mark, its path, source, and confidence in the `Shape mark` field of the findings ledger.
+Record the shape name in the `Shape mark` field. Use the `Evidence` and `Confidence` fields for its path, source, and confidence.
 
 ### 5.4 Trace the data lifecycle
 
@@ -282,9 +263,8 @@ Use one table or one section per finding with these fields:
 | Evidence | `path:line` plus a quoted line, symbol, or schema object |
 | Provenance | `PRE-EXISTING`, `NEW`, or `MODIFIED` |
 | Boundary | context and subdomain |
-| Contexts affected | claimed and actual context set |
+| Contexts affected | conditional: claimed and actual context set when the change crosses contexts or the claimed scope differs |
 | Shape mark | optional: shape name from the stack surface |
-| Type | unowned, duplicate, invariant, divergence, lifecycle, map gap |
 | Confidence | observed or inferred |
 | Delivery | inline or standalone |
 
@@ -314,16 +294,6 @@ Ask for the set, the grouping, the language, and inline versus consolidated deli
 - Add the machine-generated notice and the human contact when workspace policy requires it.
 - Verify the post. Some review APIs return a null line; re-read the comment at the current head before you trust the anchor.
 
-### 5.10 Record the result
-
-> *What this section is for:* leave evidence for the next review and keep the map current.
-
-- Store artifacts outside the checkout.
-- Write `review-findings.md`.
-- Write `map-corrections.md` when the code disproved the map.
-- Keep diagram sources and render checks when used.
-- Return the artifact paths and the review status.
-
 ---
 
 ## 6. Fail-fast and stop conditions
@@ -352,13 +322,6 @@ Ask for the set, the grouping, the language, and inline versus consolidated deli
 | Reviewing the whole system | The change gets lost in a general audit | Bound the review by the diff; use the map for context only |
 | Trusting the map over the code | A stale map gives false confidence | Re-read every cited line; record corrections |
 | Treating a service or module name as a boundary | Layout is not a model | Apply the boundary tests from the reverse-engineering guideline |
-| Rejecting a change because it touches several contexts | Context count is not a DDD rule | Map each crossing; require evidence; flag the specific defect |
-| Anchoring a comment outside the diff | The comment cannot attach, or attaches to the wrong line | Move it to a standalone comment |
-| Reporting only where the two lists agree | Hides the gaps the review exists to find | Report coverage in both directions |
-| One finding split across many comments | The reader cannot see the whole claim | One claim per comment; group only at the summary level |
-| Many findings in one comment | The reader cannot reply to one point | One claim per comment |
-| Reusing line numbers from an earlier pass | The head moved | Re-derive at posting time |
-| Rebuilding a document from extracted blocks | Destroys prose and context | Edit in place; keep the source |
 | Running the target code without authorization | Changes state and may be unsafe | Use read-only checks; ask before execution |
 
 ---
@@ -368,34 +331,16 @@ Ask for the set, the grouping, the language, and inline versus consolidated deli
 > *What this section is for:* what the review leaves behind, and what later work consumes.
 
 - `review-findings.md` — the findings ledger, one evidence chain per finding. Include the shape marks recorded during the review.
-- `review-annotated-findings.md` — optional: findings shown inside annotated source excerpts.
 - `review-diagrams/` — optional: diagram sources, rendered checks, and problem marks.
 - `review-comments/` — inline review payloads and standalone comment bodies.
 - `map-corrections.md` — claims in the map that the code disproves.
 - A reconciliation table: covered, partial, and one-sided items in both directions.
 
-Do not write into the checkout. Do not overwrite the input map.
+Return the artifact paths and the review status. Do not write into the checkout. Do not overwrite the input map.
 
 ---
 
-## 9. Exit criteria
-
-> *What this section is for:* the checklist that decides whether the review is complete.
-
-- The map library resolved before analysis, and every required section passed the gate.
-- Base and head are pinned to commit OIDs; the diff census and added-line set exist.
-- Every finding cites code, schema, test, or runtime evidence.
-- Every finding has a provenance tag and a boundary.
-- The reconciliation covers both directions, not only matches.
-- Map corrections are recorded when the code contradicted the map.
-- The human checkpoint confirmed the set, grouping, language, and delivery.
-- Every posted anchor was verified against the current head.
-- Existing review threads were read before posting.
-- Artifact paths and review status are returned.
-
----
-
-## 10. References
+## 9. References
 
 - `strategic-ddd-outline.md` — boundary properties and context-mapping patterns.
 - `reverse-engineering-guideline.md` — how the input map is produced; §5.1, **Shape marks**, is the shared shape-mark method; and the rule-change trace.
