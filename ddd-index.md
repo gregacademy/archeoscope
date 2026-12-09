@@ -62,5 +62,5 @@ The ledger is the only router. Add a stack with one directory and one row here. 
 
 - **Self-contained:** no notebook pages or prior memory are assumed. If you later want agent-memory reuse, create it from these documents — not the other way around.
 - **As-is vs target:** the reverse-engineering guideline stops at discovery; improvement is a separate activity (`transition-planning.md`). Do not mix them.
-- **Shape marks are evidence.** Record each mark with a source and a confidence. A mark supports a weak boundary; it never draws one, and a clean region is not proven by the absence of marks.
+- **Shape marks are evidence.** Record each mark with a source and a confidence. The method is in `reverse-engineering-guideline.md` §5.1; a clean region is not proven by the absence of marks.
 - **Mermaid diagrams** inside the `.md` files are the source of truth. When editing them, verify compilation with `tools/mmd-verify.sh <file.md>` (workspace-local, no `/tmp` dependency; requires the globally installed `mmdc` binary, Python 3, and a Chromium-capable environment; each run wipes `tools/mmd-verify/work/`).

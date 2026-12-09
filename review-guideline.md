@@ -196,14 +196,14 @@ A check-then-write with no schema constraint is a suspect. A writer outside the 
 
 #### 5.3.3 Shape marks
 
-Use the stack surface that the ledger names for the project (for example, `shape-examples/php/` for PHP). Each file gives one shape: the question, the evidence cue, and an anti/positive pair.
+Apply the shape-mark method in `reverse-engineering-guideline.md` §5.1, **Shape marks**. It defines the anti-shapes, the boundary and model split, the stack surface, and the evidence rule. Use the surface the ledger names for the project's stack.
 
-While you trace the changed surface, name the anti-shape you meet:
+Review adds two rules:
 
-- boundary marks (`UnitOrSeam`, `OneMeaningOrFused`, `OneTruthOrCopies`, `ContractOrSharedArtifact`, `SparseCutOrTangle`) support a weak boundary or a misplaced seam;
-- model and structure marks (`LogicInView`, `PrimitiveOrValue`, `RecordOrModel`, `GodOrSliced`) are findings inside a context.
+- a change that creates or worsens a mark is a finding;
+- a change that removes a mark is a correction to the map.
 
-Record the shape name, path, source, and confidence. A mark is evidence, not a verdict: one mark is a hypothesis, a repeat across paths raises confidence, and a missing mark proves nothing. If the change creates or worsens a mark, record a finding. If it removes a mark, record the correction to the map.
+Record the mark, its path, source, and confidence in the `Shape mark` field of the findings ledger.
 
 ### 5.4 Trace the data lifecycle
 
@@ -335,8 +335,6 @@ Ask for the set, the grouping, the language, and inline versus consolidated deli
 | Many findings in one comment | The reader cannot reply to one point | One claim per comment |
 | Reusing line numbers from an earlier pass | The head moved | Re-derive at posting time |
 | Rebuilding a document from extracted blocks | Destroys prose and context | Edit in place; keep the source |
-| Treating a shape mark as a verdict | A mark is evidence; a clean region proves nothing | Record source and confidence; test the boundary with a rule trace |
-| Ignoring the shape surface because the pairs are PHP | The questions still apply to other stacks | Use the shape names and questions; omit the code pairs |
 | Running the target code without authorization | Changes state and may be unsafe | Use read-only checks; ask before execution |
 
 ---
@@ -345,7 +343,7 @@ Ask for the set, the grouping, the language, and inline versus consolidated deli
 
 > *What this section is for:* what the review leaves behind, and what later work consumes.
 
-- `review-findings.md` — the findings ledger, one evidence chain per finding. Include shape marks with source and confidence when present.
+- `review-findings.md` — the findings ledger, one evidence chain per finding. Include the shape marks recorded during the review.
 - `review-annotated-findings.md` — optional: findings shown inside annotated source excerpts.
 - `review-diagrams/` — optional: diagram sources, rendered checks, and problem marks.
 - `review-comments/` — inline review payloads and standalone comment bodies.
@@ -376,7 +374,7 @@ Do not write into the checkout. Do not overwrite the input map.
 ## 10. References
 
 - `strategic-ddd-outline.md` — boundary properties and context-mapping patterns.
-- `reverse-engineering-guideline.md` — how the input map is produced, and the rule-change trace.
+- `reverse-engineering-guideline.md` — how the input map is produced; §5.1, **Shape marks**, is the shared shape-mark method; and the rule-change trace.
 - `shape-examples/<stack>/` — one file per shape: question, evidence cue, anti/positive pair. The ledger selects the surface for the project's stack.
 - `transition-planning.md` — what to do with findings that need an architectural change.
 - `ddd-index.md` — entry-point ledger.

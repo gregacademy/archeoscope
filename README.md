@@ -15,7 +15,7 @@ The kit is a set of method documents and thin project skills. They run the same 
 3. **Transition** — `transition-planning.md`: how to turn current-state findings into a preserve, protect, change plan and an extraction sequence.
 4. **Change review** — `review-guideline.md`: how to test one change against the big picture. The review fails fast when no map exists, or when the combined maps lack a required section. It then probes for unowned or duplicated logic, unenforced invariants, lifecycle gaps, and stale map claims. It uses the same shape marks as discovery. It consumes an existing map as a document input; it does not rely on agent memory.
 
-Steps 2 and 4 also carry **shape marks**: `shape-examples/php/` gives each boundary and model shape its own PHP file — the question, the evidence to look for, and an anti/positive pair in comments and code. A mark supports a weak boundary; it never draws one.
+Steps 2 and 4 also carry **shape marks**: `reverse-engineering-guideline.md` §5.1 defines the method, and `shape-examples/php/` gives each boundary and model shape its own PHP file — the question, the evidence to look for, and an anti/positive pair in comments and code.
 
 The ledger, `ddd-index.md`, is the sole entry point. It lists the goals and exactly which documents to load for each.
 
