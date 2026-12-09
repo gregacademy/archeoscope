@@ -8,12 +8,13 @@
 
 > *What this section is for:* the trigger, the required inputs, and the output.
 
-Load this document when you must review a change: a pull request, a patch series, a branch diff, or a proposed flow. The change can be small or large. The review answers six questions:
+Load this document when you must review a change: a pull request, a patch series, a branch diff, or a proposed flow. The change can be small or large. The review answers seven questions:
 
 - Does the change place domain logic where no bounded context owns it?
 - Does it duplicate a rule that another context already owns?
 - Does it leave an invariant unenforced, or add a writer outside the boundary?
 - Does it break a data lifecycle that the map describes?
+- Does the stated scope match the bounded contexts the change actually affects?
 - Does it touch a surface the map missed?
 - Does it create or repeat a known anti-shape?
 
@@ -118,7 +119,7 @@ flowchart TD
 |---|---|---|
 | 0 | Validate inputs | resolved map paths, required sections present |
 | 1 | Pin the change | base and head OIDs, diff census, added-line set |
-| 2 | Place the change | context and subdomain per surface, crossings, map gaps |
+| 2 | Place the change | context and subdomain per surface, claimed vs actual contexts, crossings, map gaps |
 | 3 | Probe defects | unowned or duplicated logic, invariant and writer map |
 | 4 | Trace the lifecycle | write path, keys, downstream consumers, erasure |
 | 5 | Second read | diagrams rendered and checked when used |
@@ -167,6 +168,27 @@ Separate three sets before judgment:
 - code the change relies on but does not touch.
 
 The third set matters. A new path can bypass logic that the change never edits. That finding is outside the diff for delivery, but inside the review for evidence.
+
+#### 5.2.1 Scope match
+
+Count semantic effects, not directories, services, or deployables. A bounded context can contain several modules or services; one service can host several contexts.
+
+Derive the affected contexts twice:
+
+- from the change's stated scope: description, design, tickets, and claimed surface;
+- from the code: entry points, writes, reads, events, jobs, and consumers whose code did not change.
+
+Compare the two sets. Report:
+
+- a context the change affects but does not name;
+- a named context the change does not affect;
+- a crossing with no owner, contract, translation, or compatibility evidence.
+
+A multi-context change is a signal, not a finding. Flag a specific defect: a bypassed translation, a duplicated rule, an incompatible consumer, or an unsafe intermediate state.
+
+Require evidence proportionate to risk: a contract test, shared-kernel consultation, or a rollout and rollback plan. Prefer the smallest independently safe change. When an API or schema must change, use expand, migrate, contract. Keep a change together when splitting would break the build or an invariant and no useful compatibility seam exists. An atomic merge does not make separate deployments atomic.
+
+If local changes repeatedly need coordinated edits, review the boundary, not the PR count. This follows the relationship checks in `strategic-ddd-outline.md` §3.3.
 
 ### 5.3 Probe defect shapes
 
@@ -260,6 +282,7 @@ Use one table or one section per finding with these fields:
 | Evidence | `path:line` plus a quoted line, symbol, or schema object |
 | Provenance | `PRE-EXISTING`, `NEW`, or `MODIFIED` |
 | Boundary | context and subdomain |
+| Contexts affected | claimed and actual context set |
 | Shape mark | optional: shape name from the stack surface |
 | Type | unowned, duplicate, invariant, divergence, lifecycle, map gap |
 | Confidence | observed or inferred |
@@ -329,6 +352,7 @@ Ask for the set, the grouping, the language, and inline versus consolidated deli
 | Reviewing the whole system | The change gets lost in a general audit | Bound the review by the diff; use the map for context only |
 | Trusting the map over the code | A stale map gives false confidence | Re-read every cited line; record corrections |
 | Treating a service or module name as a boundary | Layout is not a model | Apply the boundary tests from the reverse-engineering guideline |
+| Rejecting a change because it touches several contexts | Context count is not a DDD rule | Map each crossing; require evidence; flag the specific defect |
 | Anchoring a comment outside the diff | The comment cannot attach, or attaches to the wrong line | Move it to a standalone comment |
 | Reporting only where the two lists agree | Hides the gaps the review exists to find | Report coverage in both directions |
 | One finding split across many comments | The reader cannot see the whole claim | One claim per comment; group only at the summary level |

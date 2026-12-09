@@ -1,6 +1,6 @@
 ---
 name: ddd-change-review
-description: Review a pull request, patch series, or diff against existing DDD big-picture maps. Use when asked to review a change for unowned or duplicated domain logic, unenforced invariants, boundary violations, or to prepare evidence-backed review comments from a current-state map.
+description: Review a pull request, patch series, or diff against existing DDD big-picture maps. Use when asked to review a change for scope mismatch, unowned or duplicated domain logic, unenforced invariants, boundary violations, or to prepare evidence-backed review comments from a current-state map.
 ---
 
 Each invocation reviews one change. Use the change under review, the supplied big-picture maps, and fresh code evidence. Do not reuse an earlier review in place of fresh evidence. Leave earlier runs untouched.

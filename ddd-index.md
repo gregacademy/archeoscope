@@ -22,7 +22,7 @@ To review a change against an existing big-picture map, run `/skill:ddd-change-r
 | `strategic-ddd-outline.md` | Concepts: what strategic DDD is, epistemic + operational view, pattern glossary | Understanding terminology / theory |
 | `reverse-engineering-guideline.md` | How-to: build as-is maps (subdomains, bounded contexts, context map) of an existing codebase | Goal: understand the current state |
 | `transition-planning.md` | How-to: turn as-is findings into a preserve / protect / change plan and extraction sequence | Goal: improvement after discovery |
-| `review-guideline.md` | How-to: test a change against the big picture; fail-fast input gate, defect probes, reconciliation, review delivery | Goal: review a change against an existing big-picture map |
+| `review-guideline.md` | How-to: test a change against the big picture; fail-fast input gate, scope match, defect probes, reconciliation, review delivery | Goal: review a change against an existing big-picture map |
 | `shape-examples/php/` | One PHP file per shape: question, evidence cue, anti/positive pair | Marking weak boundaries while tracing PHP code |
 | `ddd-index.md` | This ledger | Always first |
 
