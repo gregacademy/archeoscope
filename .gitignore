@@ -1,4 +1,5 @@
 # Local run artifacts — clones + analyses of external repos
+.ddd-runs/
 .pi/ddd-runs/
 
 # Personal pi config

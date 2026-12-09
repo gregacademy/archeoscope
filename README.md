@@ -4,7 +4,7 @@
 
 Archeoscope is a method kit for strategic Domain-Driven Design (DDD) on existing systems. Use it when you must understand an existing codebase: its subdomains, its bounded contexts, the Ubiquitous Language inside each boundary, and the context map between them.
 
-The kit starts from a fresh context. It needs no notebooks and no earlier notes. The documents in this repository are the knowledge base.
+The kit starts from a fresh context. It needs no agent memory and no earlier notes. The documents in this repository are the knowledge base.
 
 ## Contents
 
@@ -38,19 +38,23 @@ The script deletes its `work/` directory on each run and writes no files to `/tm
 
 ## Using the skills
 
-In a Pi harness, run:
+The skills are plain Markdown in the [Agent Skills](https://agentskills.io) format. They live in `.agents/skills/`, the shared cross-client location. Pi and other clients that scan that location find them on start. Grant project trust when your client asks; project-local skills load after that. Claude Code reads the wrappers in `.claude/skills/`. A client that does neither can read the `SKILL.md` file directly; no client-specific tool is needed. To support a client with another native directory, add a one-file wrapper that points to the canonical file, as the Claude Code wrappers do.
 
-```
-/skill:ddd-reverse-engineer https://github.com/OWNER/REPO
-```
+Ask your agent to reverse-engineer a repository from its URL. When your client exposes skill commands, you can also run the skill directly:
 
-The skill clones the repository (HTTPS only; it rejects embedded credentials) and follows the current-state route in `ddd-index.md`. It reads `PI_MODEL` and `PI_REASONING_LEVEL` to name the run directory. Where GitHub access is available, it uses the `gh` CLI to find linked docs, issues, PRs, and wiki pages; if a source is not accessible, it records that and continues. Both skills are plain Markdown, so other harnesses can load them; the reverse-engineering skill must receive those two environment variables.
+| Client | Command |
+|---|---|
+| Pi | `/skill:ddd-reverse-engineer https://github.com/OWNER/REPO` |
+| Claude Code | `/ddd-reverse-engineer https://github.com/OWNER/REPO` |
 
-To review a change against an existing map, run:
+The skill clones the repository (HTTPS only; it rejects embedded credentials) and follows the current-state route in `ddd-index.md`. It names the run directory from the start time, the model, and the effort label. It reads those labels from the client environment when the client sets them, and uses `unknown` otherwise. Where GitHub access is available, it uses the `gh` CLI to find linked docs, issues, PRs, and wiki pages; if a source is not accessible, it records that and continues.
 
-```
-/skill:ddd-change-review <change-reference> <map-path>...
-```
+To review a change against an existing map, pass a change reference and one or more map paths:
+
+| Client | Command |
+|---|---|
+| Pi | `/skill:ddd-change-review <change-reference> <map-path>...` |
+| Claude Code | `/ddd-change-review <change-reference> <map-path>...` |
 
 The review skill accepts a pull request, base and head refs, or a diff with resolvable base and head. It accepts one or more big-picture maps: a general map, a change-scoped map, or both. It resolves explicit paths first, then the current run directory, and stops when no map resolves. An absent required section also stops the review before analysis, unless the map records an explicit absence. It uses the shape surface that the ledger names for the project's stack.
 
@@ -67,13 +71,16 @@ transition-planning.md                     transition and improvement
 review-guideline.md                        change review against the big picture
 shape-examples/php/                         one shape per PHP file: question, evidence cue, anti/positive pair
 AGENTS.md                                  working conventions for agent sessions
-.pi/skills/ddd-reverse-engineer/SKILL.md   thin project skill
-.pi/skills/ddd-change-review/SKILL.md      thin project skill
+CLAUDE.md                                  loads AGENTS.md in Claude Code
+.agents/skills/ddd-reverse-engineer/SKILL.md   canonical reverse-engineering skill
+.agents/skills/ddd-change-review/SKILL.md      canonical change-review skill
+.claude/skills/ddd-reverse-engineer/SKILL.md   Claude Code wrapper
+.claude/skills/ddd-change-review/SKILL.md      Claude Code wrapper
 tools/mmd-verify.sh                        mermaid verification script
 tools/mmd-verify/puppeteer-config.json     mmdc config
 ```
 
-Note: `.pi/ddd-runs/` (per-run checkouts and analyses of external repositories) is intentionally ignored and never part of this package.
+Note: `.ddd-runs/` (per-run checkouts and analyses of external repositories) is intentionally ignored and never part of this package.
 
 ## License
 
