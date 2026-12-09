@@ -60,14 +60,14 @@ Explicit paths win over discovery. If an explicit path does not exist, stop and 
 | Subdomain map | places business responsibility |
 | Bounded contexts with candidate Ubiquitous Language | names the owner and its language |
 | Context map and context ↔ subdomain matrix | shows crossings, overlap, and gaps |
-| Aggregate candidates and invariants | defines what must hold at commit |
-| Findings or risk register, or an explicit "none recorded" | enables two-way reconciliation |
+| Aggregate candidates and invariants, or an explicit "none applicable" | defines what must hold at commit; absence is valid when code and rules support no candidate |
+| Findings, risk register, or the discovery evidence board's open questions; or an explicit "none recorded" | enables two-way reconciliation |
 
-The first four sections are boundary evidence. The fifth enables reconciliation; an explicit empty register is valid. Changed surfaces may appear in the map, but the diff census is authoritative. Derive the set from the change in stage 1.
+The first four sections are boundary evidence. The fifth enables reconciliation; an explicit empty register or a stated "no applicable candidate" is valid. Changed surfaces may appear in the map, but the diff census is authoritative. Derive the set from the change in stage 1.
 
-The combined library must supply all five sections. A change-scoped map can omit a section that the general map supplies.
+The combined library must supply all five sections, each present or explicitly marked absent with a reason ("not applicable" or "none recorded"). A change-scoped map can omit a section that the general map supplies.
 
-If a required section is missing, stop. Name the file and the missing section. Do not infer the section from memory, from the diff, or from an earlier review. Do not start with a partial frame.
+If a required section is missing without an explicit absence mark, stop. Name the file and the missing section. Do not infer the section from memory, from the diff, or from an earlier review. Do not start with a partial frame.
 
 ### 2.4 Merge rules
 
@@ -98,7 +98,7 @@ The review has two jobs: test the change against the map, and test the map again
 
 | Stage | Action | Exit evidence |
 |---|---|---|
-| 0 | Validate inputs | resolved map paths, required sections present |
+| 0 | Validate inputs | resolved map paths, required sections present or explicitly absent |
 | 1 | Pin the change | base and head OIDs, diff census, added-line set |
 | 2 | Place the change | context and subdomain per surface, claimed vs actual contexts, crossings, map gaps |
 | 3 | Probe defects | unowned or duplicated logic, invariant and writer map |
@@ -195,7 +195,7 @@ For each invariant that the changed surface touches:
 - find the enforcement: unique constraint, check constraint, row lock, transaction boundary, row-count check, application guard, or none;
 - compare lock order across paths when more than one path writes the same rows.
 
-A check-then-write with no schema constraint is a suspect. A writer outside the change boundary is a bypass. A plain index is not a unique constraint.
+A check-then-write with no schema constraint is a suspect. A writer outside the change boundary is a bypass unless the same enforcement covers it. A plain index is not a unique constraint.
 
 #### 5.3.3 Shape marks
 
@@ -288,7 +288,7 @@ Ask for the set, the grouping, the language, and inline versus consolidated deli
 > *What this section is for:* put each finding where a reader can act on it.
 
 - Inline comments only on added or context lines inside a hunk of the current head diff. Re-derive each line at posting time.
-- Put every other finding in one standalone change comment, grouped by theme.
+- Put each finding that is not inline in its own standalone comment. Group only the shortlist by theme.
 - Read existing threads first. Skip items already fixed or discussed.
 - Each note: headline, evidence, and a standing line: `_In this change:_` when the change created or modified the surface; `_Outside this change:_` when the surface is pre-existing.
 - Add the machine-generated notice and the human contact when workspace policy requires it.
@@ -304,7 +304,7 @@ Ask for the set, the grouping, the language, and inline versus consolidated deli
 |---|---|
 | No map resolves | Stop. Report every searched path. |
 | An explicit map path is missing | Stop. Report the exact path. |
-| A required section is missing from the combined maps | Stop. Report the file and the section. |
+| A required section is missing without an explicit absence mark | Stop. Report the file and the section. |
 | Base or head cannot be pinned | Stop. Report the unresolved ref. |
 | The head moved during review | Re-pin. Re-derive anchors. Do not post stale line numbers. |
 | Code contradicts the map | Continue. Record the correction. Code is evidence; the map is a hypothesis. |

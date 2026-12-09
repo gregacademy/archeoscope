@@ -8,14 +8,15 @@ The kit starts from a fresh context. It needs no notebooks and no earlier notes.
 
 ## Contents
 
-The kit is a set of method documents and thin project skills. They run the same analysis each time, in the steps below.
+The kit is a set of method documents and thin project skills. The first three entries are phases; change review is a cross-cutting route, not a fourth phase.
 
 1. **Concepts** — `strategic-ddd-outline.md`: what strategic DDD is (epistemic and operational views) and the pattern glossary, including §3.3 context mapping.
 2. **Current state** — `reverse-engineering-guideline.md`: how to map an existing codebase. Start from the code. Produce current-state subdomains, bounded contexts, and a context map. Test each boundary on the language and rules that hold inside it. Use EventStorming only to fill gaps; the operator supplies the business knowledge.
 3. **Transition** — `transition-planning.md`: how to turn current-state findings into a preserve, protect, change plan and an extraction sequence.
-4. **Change review** — `review-guideline.md`: how to test one change against the big picture. The review fails fast when no map exists, or when the combined maps lack a required section. It then checks the claimed scope against the affected contexts, probes for unowned or duplicated logic, unenforced invariants, lifecycle gaps, and stale map claims. It uses the same shape marks as discovery. It consumes an existing map as a document input; it does not rely on agent memory.
 
-Steps 2 and 4 also carry **shape marks**: `reverse-engineering-guideline.md` §5.1 defines the method, and `shape-examples/php/` gives each boundary and model shape its own PHP file — the question, the evidence to look for, and an anti/positive pair in comments and code.
+**Change review** — `review-guideline.md`: how to test one change against the big picture. The review fails fast when no map exists, or when the combined maps lack a required section without an explicit absence mark. It then checks the claimed scope against the affected contexts, probes for unowned or duplicated logic, unenforced invariants, lifecycle gaps, and stale map claims. It uses the same shape marks as discovery. It consumes an existing map as a document input; it does not rely on agent memory.
+
+Current state and change review also carry **shape marks**: `reverse-engineering-guideline.md` §5.1 defines the method, and `shape-examples/php/` gives each boundary and model shape its own PHP file — the question, the evidence to look for, and an anti/positive pair in comments and code.
 
 The ledger, `ddd-index.md`, is the sole entry point. It lists the goals and exactly which documents to load for each.
 
@@ -51,7 +52,7 @@ To review a change against an existing map, run:
 /skill:ddd-change-review <change-reference> <map-path>...
 ```
 
-The review skill accepts a pull request, base and head refs, or a diff. It accepts one or more big-picture maps: a general map, a change-scoped map, or both. It resolves explicit paths first, then the current run directory, and stops when no map resolves. A missing required section also stops the review before analysis. It uses the shape surface that the ledger names for the project's stack.
+The review skill accepts a pull request, base and head refs, or a diff with resolvable base and head. It accepts one or more big-picture maps: a general map, a change-scoped map, or both. It resolves explicit paths first, then the current run directory, and stops when no map resolves. An absent required section also stops the review before analysis, unless the map records an explicit absence. It uses the shape surface that the ledger names for the project's stack.
 
 ## Repository layout
 

@@ -45,7 +45,7 @@ The goals build on each other:
 | Understand strategic DDD concepts | — | `strategic-ddd-outline.md` |
 | Reverse-engineer the current state of an existing codebase | Outline definitions | `reverse-engineering-guideline.md` (+ outline §2.3–§2.5 boundary model, §3.1–§3.3 operational model; the shape surface for code marks, below) |
 | Plan a transition / improvement after discovery | Discovery artifacts (context map, UL glossary, subdomain map, matrix, classification, shape marks) | `transition-planning.md` (+ outline §2.5 boundary properties, §3.3 for patterns) |
-| Review a change against the big picture | Discovery artifacts (subdomain map, context map, UL glossary, matrix, invariants, findings) | `review-guideline.md` (+ outline §2.5 boundary properties, §3.3 for patterns; the shape surface for code marks, below) |
+| Review a change against the big picture | Discovery artifacts (subdomain map, context map, UL glossary, matrix, invariants, findings) | `review-guideline.md` (+ shape-mark method in `reverse-engineering-guideline.md` §5.1; outline §2.5 boundary properties, §3.3 for patterns; the shape surface for code marks, below) |
 
 ## Code-shape surface
 
