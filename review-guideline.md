@@ -8,13 +8,14 @@
 
 > *What this section is for:* the trigger, the required inputs, and the output.
 
-Load this document when you must review a change: a pull request, a patch series, a branch diff, or a proposed flow. The change can be small or large. The review answers five questions:
+Load this document when you must review a change: a pull request, a patch series, a branch diff, or a proposed flow. The change can be small or large. The review answers six questions:
 
 - Does the change place domain logic where no bounded context owns it?
 - Does it duplicate a rule that another context already owns?
 - Does it leave an invariant unenforced, or add a writer outside the boundary?
 - Does it break a data lifecycle that the map describes?
 - Does it touch a surface the map missed?
+- Does it create or repeat a known anti-shape?
 
 Inputs: one change reference and one or more big-picture maps. Output: a findings ledger with evidence and provenance, optional diagrams, and review notes that are either diff-anchored or standalone.
 
@@ -193,6 +194,17 @@ For each invariant that the changed surface touches:
 
 A check-then-write with no schema constraint is a suspect. A writer outside the change boundary is a bypass. A plain index is not a unique constraint.
 
+#### 5.3.3 Shape marks
+
+Use the stack surface that the ledger names for the project (for example, `shape-examples/php/` for PHP). Each file gives one shape: the question, the evidence cue, and an anti/positive pair.
+
+While you trace the changed surface, name the anti-shape you meet:
+
+- boundary marks (`UnitOrSeam`, `OneMeaningOrFused`, `OneTruthOrCopies`, `ContractOrSharedArtifact`, `SparseCutOrTangle`) support a weak boundary or a misplaced seam;
+- model and structure marks (`LogicInView`, `PrimitiveOrValue`, `RecordOrModel`, `GodOrSliced`) are findings inside a context.
+
+Record the shape name, path, source, and confidence. A mark is evidence, not a verdict: one mark is a hypothesis, a repeat across paths raises confidence, and a missing mark proves nothing. If the change creates or worsens a mark, record a finding. If it removes a mark, record the correction to the map.
+
 ### 5.4 Trace the data lifecycle
 
 > *What this section is for:* find the gaps that the diff cannot show.
@@ -248,6 +260,7 @@ Use one table or one section per finding with these fields:
 | Evidence | `path:line` plus a quoted line, symbol, or schema object |
 | Provenance | `PRE-EXISTING`, `NEW`, or `MODIFIED` |
 | Boundary | context and subdomain |
+| Shape mark | optional: shape name from the stack surface |
 | Type | unowned, duplicate, invariant, divergence, lifecycle, map gap |
 | Confidence | observed or inferred |
 | Delivery | inline or standalone |
@@ -322,6 +335,8 @@ Ask for the set, the grouping, the language, and inline versus consolidated deli
 | Many findings in one comment | The reader cannot reply to one point | One claim per comment |
 | Reusing line numbers from an earlier pass | The head moved | Re-derive at posting time |
 | Rebuilding a document from extracted blocks | Destroys prose and context | Edit in place; keep the source |
+| Treating a shape mark as a verdict | A mark is evidence; a clean region proves nothing | Record source and confidence; test the boundary with a rule trace |
+| Ignoring the shape surface because the pairs are PHP | The questions still apply to other stacks | Use the shape names and questions; omit the code pairs |
 | Running the target code without authorization | Changes state and may be unsafe | Use read-only checks; ask before execution |
 
 ---
@@ -330,7 +345,7 @@ Ask for the set, the grouping, the language, and inline versus consolidated deli
 
 > *What this section is for:* what the review leaves behind, and what later work consumes.
 
-- `review-findings.md` — the findings ledger, one evidence chain per finding.
+- `review-findings.md` — the findings ledger, one evidence chain per finding. Include shape marks with source and confidence when present.
 - `review-annotated-findings.md` — optional: findings shown inside annotated source excerpts.
 - `review-diagrams/` — optional: diagram sources, rendered checks, and problem marks.
 - `review-comments/` — inline review payloads and standalone comment bodies.
@@ -362,5 +377,6 @@ Do not write into the checkout. Do not overwrite the input map.
 
 - `strategic-ddd-outline.md` — boundary properties and context-mapping patterns.
 - `reverse-engineering-guideline.md` — how the input map is produced, and the rule-change trace.
+- `shape-examples/<stack>/` — one file per shape: question, evidence cue, anti/positive pair. The ledger selects the surface for the project's stack.
 - `transition-planning.md` — what to do with findings that need an architectural change.
 - `ddd-index.md` — entry-point ledger.
