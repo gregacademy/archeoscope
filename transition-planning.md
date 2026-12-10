@@ -125,4 +125,4 @@ sequenceDiagram
 
 - `reverse-engineering-guideline.md` — how to produce the as-is inputs.
 - `strategic-ddd-outline.md` — pattern definitions (Section 3.3) and subdomain classification (Section 3.2).
-- `ddd-index.md` — entry-point ledger for routing by goal.
+- `ddd-index.md` — entry-point index for routing by goal.

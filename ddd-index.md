@@ -1,4 +1,4 @@
-# DDD Knowledge Ledger — Entry Point
+# DDD Knowledge Index — Entry Point
 
 > **Assumption:** this workspace is the bootstrap area for DDD-expert sessions starting from a fresh context — no prior notes, no external memory. The documents in this folder *are* the knowledge base. Read only what your goal needs.
 
@@ -6,7 +6,7 @@
 
 ## How to bootstrap
 
-1. Read this ledger (you are doing it now).
+1. Read this index (you are doing it now).
 2. Pick your goal in the table below.
 3. Load the listed documents — and nothing else.
 4. Use those documents for the method and the project’s sources for evidence.
@@ -24,7 +24,7 @@ To review a change against an existing big-picture map, use the `ddd-change-revi
 | `transition-planning.md` | How-to: turn as-is findings into a preserve / protect / change plan and extraction sequence | Goal: improvement after discovery |
 | `review-guideline.md` | How-to: test a change against the big picture; fail-fast input gate, scope match, defect probes, reconciliation, review delivery | Goal: review a change against an existing big-picture map |
 | `shape-examples/php/` | One PHP file per shape: question, evidence cue, anti/positive pair | Marking weak boundaries while tracing PHP code |
-| `ddd-index.md` | This ledger | Always first |
+| `ddd-index.md` | This index | Always first |
 
 ## Phase flow
 
@@ -56,7 +56,7 @@ The methods name code shapes while they trace. The pairs are per stack:
 | `composer.json`, or PHP source as the primary stack | `shape-examples/php/` |
 | another stack | use the shape names and questions; no pairs for that stack |
 
-The ledger is the only router. Add a stack with one directory and one row here. Do not add a pointer from one surface to another.
+The index is the only router. Add a stack with one directory and one row here. Do not add a pointer from one surface to another.
 
 ## Notes
 

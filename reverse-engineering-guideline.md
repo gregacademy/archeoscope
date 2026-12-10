@@ -208,7 +208,7 @@ sequenceDiagram
 
 The change trace (Section 7) is the dynamic check: it walks one rule change through the system. Run it after the static tests and record the result as supporting evidence, not proof.
 
-**Shape marks.** The tests above leave marks in the code. While you trace, name the anti-shape you meet and record the shape name, the path, and a source on the same evidence board. The pairs live in the shape surface the ledger names for the project's stack; a stack without a surface uses the shape names and questions, not the code. Boundary marks (`UnitOrSeam`, `OneMeaningOrFused`, `OneTruthOrCopies`, `ContractOrSharedArtifact`, `SparseCutOrTangle`) support a weak boundary or a misplaced seam. Model and structure marks (`LogicInView`, `PrimitiveOrValue`, `RecordOrModel`, `GodOrSliced`) are findings inside a context. A mark is evidence, not a verdict: one symptom stays a hypothesis, a repeat across traces raises confidence, and a missing mark proves nothing.
+**Shape marks.** The tests above leave marks in the code. While you trace, name the anti-shape you meet and record the shape name, the path, and a source on the same evidence board. The pairs live in the shape surface the index names for the project's stack; a stack without a surface uses the shape names and questions, not the code. Boundary marks (`UnitOrSeam`, `OneMeaningOrFused`, `OneTruthOrCopies`, `ContractOrSharedArtifact`, `SparseCutOrTangle`) support a weak boundary or a misplaced seam. Model and structure marks (`LogicInView`, `PrimitiveOrValue`, `RecordOrModel`, `GodOrSliced`) are findings inside a context. A mark is evidence, not a verdict: one symptom stays a hypothesis, a repeat across traces raises confidence, and a missing mark proves nothing.
 
 ### 5.2 Draw the map and recognize patterns
 
@@ -406,7 +406,7 @@ The subdomain map, context map, matrix, classification, and shape marks feed `tr
 
 - `strategic-ddd-outline.md` in this folder.
 - `transition-planning.md` in this folder (improvement planning).
-- `ddd-index.md` in this folder (entry-point ledger).
+- `ddd-index.md` in this folder (entry-point index).
 - Eric Evans, *Domain-Driven Design* (2003), Part IV, ch. 14 (Model Integrity / Context Mapping).
 - Vaughn Vernon, *Implementing Domain-Driven Design* (2013), ch. 2–4.
 - Alberto Brandolini, Big Picture EventStorming (eventstorming.com).

@@ -18,7 +18,7 @@ The kit is a set of method documents and thin project skills. The first three en
 
 Current state and change review also carry **shape marks**: `reverse-engineering-guideline.md` §5.1 defines the method, and `shape-examples/php/` gives each boundary and model shape its own PHP file — the question, the evidence to look for, and an anti/positive pair in comments and code.
 
-The ledger, `ddd-index.md`, is the sole entry point. It lists the goals and exactly which documents to load for each.
+The index, `ddd-index.md`, is the sole entry point. It lists the goals and exactly which documents to load for each.
 
 ## Diagram checker
 
@@ -56,7 +56,7 @@ To review a change against an existing map, pass a change reference and one or m
 | Pi | `/skill:ddd-change-review <change-reference> <map-path>...` |
 | Claude Code | `/ddd-change-review <change-reference> <map-path>...` |
 
-The review skill accepts a pull request, base and head refs, or a diff with resolvable base and head. It accepts one or more big-picture maps: a general map, a change-scoped map, or both. It resolves explicit paths first, then the current run directory, and stops when no map resolves. An absent required section also stops the review before analysis, unless the map records an explicit absence. It uses the shape surface that the ledger names for the project's stack.
+The review skill accepts a pull request, base and head refs, or a diff with resolvable base and head. It accepts one or more big-picture maps: a general map, a change-scoped map, or both. It resolves explicit paths first, then the current run directory, and stops when no map resolves. An absent required section also stops the review before analysis, unless the map records an explicit absence. It uses the shape surface that the index names for the project's stack.
 
 ## Repository layout
 
@@ -64,7 +64,7 @@ The review skill accepts a pull request, base and head refs, or a diff with reso
 README.md                                  this file
 LICENSE                                    MIT license
 .gitignore                                 excludes run artifacts and tool scratch
-ddd-index.md                               ledger, sole entry point
+ddd-index.md                               index, sole entry point
 strategic-ddd-outline.md                   concepts
 reverse-engineering-guideline.md           current-state discovery method
 transition-planning.md                     transition and improvement
