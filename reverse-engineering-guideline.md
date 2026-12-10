@@ -406,6 +406,29 @@ Test each class on the delivered artifact:
 
 The subdomain map, context map, matrix, classification, and shape marks feed `transition-planning.md`.
 
+### 9.1 Reader check
+
+> *What this section is for:* prove that a reader can use the report without the author.
+
+The checks above test each artifact alone. This check tests the report as a whole.
+
+A **reader** is a person or a fresh agent session that did not produce the report. Do not confuse a reader with a downstream consumer in the context map.
+
+Give each reader the report and the sources it links. Give no summary, no walkthrough, and no answer key. The reader works read-only and does not see earlier analyses or the author's notes. Give each reader one task:
+
+| Task | Pass condition |
+|---|---|
+| Name the owner of a rule that the report states | The reader finds the term, the boundary, and the source, or finds a recorded absence |
+| Trace one rule change across each crossing | The reader names each file, contract, and owner that must move |
+| Find one disagreement between two artifacts | The reader cites both locations, or states that none exists |
+| Follow one route from the index to the material that answers a goal | The reader reaches the material, or names the missing hop |
+
+Use at least two readers with different tasks. If the run cannot supply two, record the limit in the run notes and mark the check incomplete.
+
+Record each task, the reader, and the result in the run notes. A failed task is a defect in the report, not in the reader. Fix the report, then give the same task to a new reader.
+
+Run the check before you return the report. Repeat it after any correction that changes a boundary, a term, or a route.
+
 ---
 
 ## 10. References
