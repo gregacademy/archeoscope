@@ -174,6 +174,7 @@ sequenceDiagram
     participant E as Evidence (code, tickets, documents)
     participant C as Candidate boundary
     participant M as Context map
+    participant F as Findings ledger
 
     An->>C: list terms and invariants
     An->>E: attach a source to each term and rule
@@ -182,11 +183,13 @@ sequenceDiagram
     else one language and one rule set
         An->>C: state the purpose as one outcome
         opt two outcomes joined by AND
-            An->>M: record a drift risk
+            An->>M: record the second outcome
+            An->>F: link a drift finding
         end
         An->>E: check decision rights
         opt two owners or no owner
-            An->>M: record a governance finding
+            An->>M: record both owners, or "no owner"
+            An->>F: link a governance finding
         end
         An->>C: check what must be translated at the edges
         alt translation is required
@@ -201,10 +204,12 @@ sequenceDiagram
 | Test | Evidence to collect | Record on the map |
 |---|---|---|
 | Identity | Glossary terms with a source; conflicting definitions | Which terms split, and where |
-| Purpose | A one-sentence purpose from tickets or documents | The outcome statement, and a drift risk if there are two |
-| Autonomy | Approvers, decision records, operator testimony | The owner of each boundary, or the governance gap |
+| Purpose | A one-sentence purpose from tickets or documents | The outcome statement; if two exist, the second one |
+| Autonomy | Approvers, decision records, operator testimony | The owner of each boundary, or "no owner recorded" |
 | Translation | ACLs, mapping code, duplicated schema, contracts | What crosses the boundary and how |
 | Change trace | One rule change: which code, tests, schema, contracts, and releases must move | Local, documented crossing, silent dependency, or inconclusive |
+
+Keep the map descriptive. Record what you observed: a second outcome, both owners, or no owner. Put the consequence, the cause, and the remedy in the findings ledger. Link the map row to its finding. The map must stay usable without the findings.
 
 The change trace (Section 7) is the dynamic check: it walks one rule change through the system. Run it after the static tests and record the result as supporting evidence, not proof.
 
@@ -374,6 +379,7 @@ Read: a shared table made both services appear bound to the rule. If the couplin
 | Output | Authority | Acceptance check |
 |---|---|---|
 | Evidence board (cases, sources, open questions) | Authored, append only | Every claim links to a source; observed and inferred are separate |
+| Findings ledger (consequence, cause, remedy) | Authored | Each entry links to a map row, cites evidence, and keeps observation, consequence, cause, and remedy separate |
 | Subdomain map (business responsibilities, as-is) | Authored | Each responsibility names a source and an owner, or "no owner recorded" |
 | Structural map (modules, coupling, ownership, transactions) | Derived from the checkout | Paths resolve at the stated revision; no earlier path remains |
 | Shape marks (name, path, source, confidence) | Authored | Each mark cites file and line; a repeat states both occurrences |
