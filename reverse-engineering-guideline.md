@@ -63,6 +63,32 @@ sequenceDiagram
 
 The sources are interchangeable entry points, not phases. A ticket or document can point to the first case; trace it in code where possible. Add other sources when they help answer a question. If a source is unavailable, record what you cannot verify.
 
+### 3.1 Seal the analysis revision
+
+> *What this section is for:* fix the revision that every claim describes, before analysis starts.
+
+Create `analysis-manifest.json` in the run directory before you trace anything:
+
+```json
+{
+  "repository": "<remote URL>",
+  "commit": "<40-character commit SHA>",
+  "started_at": "<UTC ISO-8601 timestamp>",
+  "status": "in_progress"
+}
+```
+
+Read the commit from the checkout (`git rev-parse HEAD`). Do not use a branch name, a forge page, or the default-branch tip. A branch moves; a commit does not.
+
+At handover, set `status` to `sealed` and add `sealed_at` with a UTC ISO-8601 timestamp. The other fields do not change.
+
+Rules:
+
+- Never edit a sealed manifest.
+- Name the same commit in every artifact and in the report header.
+- A different revision needs a new run directory and a new manifest.
+- The manifest proves which bytes you examined. It does not prove that a claim is true.
+
 ---
 
 ## 4. Discovery phases
