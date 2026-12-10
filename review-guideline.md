@@ -199,7 +199,7 @@ A check-then-write with no schema constraint is a suspect. A writer outside the 
 
 #### 5.3.3 Shape marks
 
-Apply the shape-mark method in `reverse-engineering-guideline.md` §5.1, **Shape marks**. It defines the anti-shapes, the boundary and model split, the stack surface, and the evidence rule. Use the surface the ledger names for the project's stack.
+Apply the shape-mark method in `reverse-engineering-guideline.md` §5.1, **Shape marks**. It defines the anti-shapes, the boundary and model split, the stack surface, and the evidence rule. Use the surface the index names for the project's stack.
 
 Review adds two rules:
 
@@ -344,6 +344,6 @@ Return the artifact paths and the review status. Do not write into the checkout.
 
 - `strategic-ddd-outline.md` — boundary properties and context-mapping patterns.
 - `reverse-engineering-guideline.md` — how the input map is produced; §5.1, **Shape marks**, is the shared shape-mark method; and the rule-change trace.
-- `shape-examples/<stack>/` — one file per shape: question, evidence cue, anti/positive pair. The ledger selects the surface for the project's stack.
+- `shape-examples/<stack>/` — one file per shape: question, evidence cue, anti/positive pair. The index selects the surface for the project's stack.
 - `transition-planning.md` — what to do with findings that need an architectural change.
-- `ddd-index.md` — entry-point ledger.
+- `ddd-index.md` — entry-point index.
