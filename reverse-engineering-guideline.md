@@ -369,16 +369,36 @@ Read: a shared table made both services appear bound to the rule. If the couplin
 
 ## 9. Artifacts produced
 
-> *What this section is for:* what the method produces, and which artifacts feed later stages (including `transition-planning.md`).
+> *What this section is for:* what the method produces, who may edit each output, and how to accept it.
 
-- **Evidence board** with cases, sources, and open questions
-- Draft **subdomain map** (business responsibilities, as-is)
-- **Structural map** (modules, coupling, ownership, transactions)
-- **Shape marks** on weak boundaries: shape name, path, source, and confidence
-- **Candidate Ubiquitous Language glossary** with terms and meanings by context
-- **As-is context map** with relationships and confidence levels
-- **Context ↔ subdomain matrix** (overlaps, gaps, manual work)
-- **Subdomain classification** where strategy is known; **aggregate candidates** where code and rules support them
+| Output | Authority | Acceptance check |
+|---|---|---|
+| Evidence board (cases, sources, open questions) | Authored, append only | Every claim links to a source; observed and inferred are separate |
+| Subdomain map (business responsibilities, as-is) | Authored | Each responsibility names a source and an owner, or "no owner recorded" |
+| Structural map (modules, coupling, ownership, transactions) | Derived from the checkout | Paths resolve at the stated revision; no earlier path remains |
+| Shape marks (name, path, source, confidence) | Authored | Each mark cites file and line; a repeat states both occurrences |
+| Candidate Ubiquitous Language glossary | Authored | Each term cites a source; each conflict names both meanings |
+| As-is context map (relationships, confidence) | Authored | Each relationship records direction, mechanism, and owner |
+| Context ↔ subdomain matrix (overlaps, gaps, manual work) | Authored | Each cell states overlap, gap, or manual work, with a source |
+| Subdomain classification; aggregate candidates | Authored, only with evidence | Each entry states the evidence and the uncertainty |
+
+Every output belongs to one class:
+
+- **Raw** — logs, command output, file excerpts. Never edit. Store once and link.
+- **Derived** — path lists, counts, indexes, and the structural map. Rebuild from the raw captures. Never hand-edit.
+- **Authored** — maps, glossary, findings. Edit in place. Record the revision and the date.
+- **Meta** — pass record, check results, run notes. Append only. Do not rewrite history.
+
+A derived output without a rebuild command is a defect. A new output type needs a row in this table before it is accepted.
+
+Test each class on the delivered artifact:
+
+1. Open the artifact and apply its acceptance check.
+2. Resolve every link and path at the stated revision.
+3. If the run uses scripts, give each script invalid input on a scratch copy. It must fail with a message and must not write.
+4. Ask each script for help. It must print usage and must not write.
+
+The subdomain map, context map, matrix, classification, and shape marks feed `transition-planning.md`.
 
 ---
 
